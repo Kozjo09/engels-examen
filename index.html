@@ -1,0 +1,2210 @@
+<!DOCTYPE html>
+<html lang="nl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Engels 5e Jaar — New Strike 5 &amp; Survival Guide</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              200: '#bfdbfe',
+              500: '#3b82f6',
+              600: '#1d4ed8',
+              700: '#1e40af',
+              800: '#1e3a8a',
+              900: '#172554',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    /* Subtiele scrollbar styling */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    .tab-active {
+      background-color: #1e3a8a;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(30, 58, 138, 0.18);
+    }
+    .tab-inactive {
+      background-color: #ffffff;
+      color: #334155;
+      border: 1px solid #e2e8f0;
+    }
+    .tab-inactive:hover {
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+    .chapter-btn-active {
+      background-color: #eff6ff;
+      color: #1d4ed8;
+      border-left: 4px solid #1d4ed8;
+      font-weight: 600;
+    }
+    .fade-in {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-blue-100 selection:text-blue-900">
+
+  <!-- VASTE TOP NAVIGATIEBALK -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3.5">
+        <!-- Merk / Titel -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-brand-800 text-white flex items-center justify-center font-extrabold text-lg shadow-sm shrink-0">
+            EN5
+          </div>
+          <div>
+            <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">
+              Engels 5e Jaar Secundair
+            </h1>
+            <p class="text-xs text-slate-500 font-medium">
+              New Strike 5 &amp; English Survival Guide • Studieportaal
+            </p>
+          </div>
+        </div>
+
+        <!-- 3 Hoofdonderdelen Navigatie -->
+        <nav aria-label="Hoofdnavigatie" class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <button
+            id="nav-summary"
+            onclick="switchMainTab('summary')"
+            class="tab-active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+            <span>Mega Samenvatting</span>
+          </button>
+
+          <button
+            id="nav-quiz"
+            onclick="switchMainTab('quiz')"
+            class="tab-inactive px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span>Enorme Oefentoets (60 Vragen)</span>
+          </button>
+
+          <button
+            id="nav-ai"
+            onclick="switchMainTab('ai')"
+            class="tab-inactive px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+            </svg>
+            <span>Gratis AI Studiecoach (Geen API-code nodig)</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- HOOFDINHOUD -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- ========================================================= -->
+    <!-- ONDERDEEL 1: MEGA SAMENVATTING                             -->
+    <!-- ========================================================= -->
+    <section id="section-summary" class="fade-in">
+      <!-- Zoekbalk & Filterheader -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 mb-6 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-xl font-bold text-slate-900">Mega Samenvatting Leerstof</h2>
+            <p class="text-sm text-slate-600 mt-0.5">
+              Volledige examenleerstof (5 ADB-BO) inclusief English Survival Guide, Unit 1–4 en Irregular Verbs.
+            </p>
+          </div>
+          <div class="relative w-full md:w-80">
+            <input
+              type="text"
+              id="summary-search"
+              oninput="filterSummaryContent()"
+              placeholder="Zoek op regel, woord of onderwerp..."
+              class="w-full pl-10 pr-9 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-600 focus:border-brand-600 transition"
+            />
+            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+            </svg>
+            <button
+              id="clear-summary-search"
+              onclick="clearSummarySearch()"
+              class="hidden absolute right-2.5 top-2.5 text-xs text-slate-400 hover:text-slate-700 px-1.5 py-0.5 rounded"
+              title="Zoekopdracht wissen"
+            >
+              ✕
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Zijbalk Hoofdstuknavigatie -->
+        <aside class="lg:col-span-3 bg-white rounded-2xl border border-slate-200 p-3 shadow-sm lg:sticky lg:top-24">
+          <div class="px-3 py-2 text-xs font-bold uppercase tracking-wider text-slate-400">
+            Hoofdstukken
+          </div>
+          <div class="space-y-1" id="chapter-nav-list">
+            <button onclick="selectChapter('all')" data-chapter="all" class="chapter-btn chapter-btn-active w-full text-left px-3 py-2.5 rounded-xl text-sm transition flex items-center justify-between cursor-pointer">
+              <span>Alle hoofdstukken</span>
+              <span class="text-xs bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">7</span>
+            </button>
+            <button onclick="selectChapter('ch1')" data-chapter="ch1" class="chapter-btn w-full text-left px-3 py-2.5 rounded-xl text-sm text-slate-700 hover:bg-slate-50 transition cursor-pointer">
+              1. Examenoverzicht &amp; Aanpak
+            </button>
+            <button onclick="selectChapter('ch2')" data-chapter="ch2" class="chapter-btn w-full text-left px-3 py-2.5 rounded-xl text-sm text-slate-700 hover:bg-slate-50 transition cursor-pointer">
+              2. Formal Email (Regels)
+            </button>
+            <button onclick="selectChapter('ch3')" data-chapter="ch3" class="chapter-btn w-full text-left px-3 py-2.5 rounded-xl text-sm text-slate-700 hover:bg-slate-50 transition cursor-pointer">
+              3. Unit 1: Let me be your guide!
+            </button>
+            <button onclick="selectChapter('ch4')" data-chapter="ch4" class="chapter-btn w-full text-left px-3 py-2.5 rounded-xl text-sm text-slate-700 hover:bg-slate-50 transition cursor-pointer">
+              4. Unit 2: It's in the game!
+            </button>
+            <button onclick="selectChapter('ch5')" data-chapter="ch5" class="chapter-btn w-full text-left px-3 py-2.5 rounded-xl text-sm text-slate-700 hover:bg-slate-50 transition cursor-pointer">
+              5. Irregular Verbs Tabel
+            </button>
+            <button onclick="selectChapter('ch6')" data-chapter="ch6" class="chapter-btn w-full text-left px-3 py-2.5 rounded-xl text-sm text-slate-700 hover:bg-slate-50 transition cursor-pointer">
+              6. English Survival Guide
+            </button>
+            <button onclick="selectChapter('ch7')" data-chapter="ch7" class="chapter-btn w-full text-left px-3 py-2.5 rounded-xl text-sm text-slate-700 hover:bg-slate-50 transition cursor-pointer">
+              7. Extra: Unit 3 &amp; Unit 4
+            </button>
+          </div>
+        </aside>
+
+        <!-- Samenvatting Inhoud -->
+        <div class="lg:col-span-9 space-y-6" id="summary-chapters-container">
+
+          <!-- HOOFDSTUK 1: EXAMENOVERZICHT -->
+          <article data-chapter-card="ch1" class="summary-card bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm">
+            <div class="flex items-center gap-2.5 mb-4">
+              <span class="px-2.5 py-1 rounded-lg bg-blue-100 text-brand-800 text-xs font-bold">HOOFDSTUK 1</span>
+              <h3 class="text-lg sm:text-xl font-bold text-slate-900">Examenoverzicht &amp; Aanpak (Kerstexamen 5 ADB-BO)</h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                <h4 class="font-bold text-slate-900 text-sm mb-1.5 flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-brand-600"></span>
+                  1. Listening / Watching
+                </h4>
+                <p class="text-sm text-slate-700 leading-relaxed">
+                  <strong>TED Talk:</strong> <em>"The benefits of a good night sleep"</em>. Je bekijkt en bestudeert dit fragment grondig thuis op voorhand. <strong>Let op:</strong> op het examen zelf wordt het fragment <u>niet</u> opnieuw beluisterd of getoond!
+                </p>
+              </div>
+
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                <h4 class="font-bold text-slate-900 text-sm mb-1.5 flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-brand-600"></span>
+                  2. Writing: Formal Email
+                </h4>
+                <p class="text-sm text-slate-700 leading-relaxed">
+                  Schrijf een formele e-mail van <strong>100–150</strong> of <strong>150–250 woorden</strong> (lees de opdracht nauwkeurig). Gebruik <strong>geen bullet points</strong> (schrijf in volzinnen en alinea's). Online bronnen, vertaalsites of AI zijn strikt verboden.
+                </p>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-xl bg-amber-50 border border-amber-200">
+              <h4 class="font-bold text-amber-900 text-sm mb-2">3. Leerwerkboek New Strike 5 &amp; Bijlagen</h4>
+              <ul class="text-sm text-amber-950 space-y-1.5 list-disc pl-5">
+                <li><strong>Unit 1:</strong> <em>Let me be your guide!</em> (volledig te kennen).</li>
+                <li><strong>Unit 2:</strong> <em>It's in the game!</em> — <strong>UITZONDERING:</strong> Les 4 <em>'How to explain the rules of a game'</em> (p. 69) is <strong>NIET</strong> te kennen voor het examen.</li>
+                <li><strong>Irregular Verbs:</strong> Volledige lijst van onregelmatige werkwoorden (infinitive, past simple, past participle + betekenis).</li>
+                <li><strong>Extra in deze samenvatting:</strong> Voor een 100% dekking van je handboek zijn ook de <em>English Survival Guide</em>, <em>Unit 3 (Click and buy)</em> en <em>Unit 4 (Modern times)</em> opgenomen.</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- HOOFDSTUK 2: FORMAL EMAIL -->
+          <article data-chapter-card="ch2" class="summary-card bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm">
+            <div class="flex items-center gap-2.5 mb-4">
+              <span class="px-2.5 py-1 rounded-lg bg-blue-100 text-brand-800 text-xs font-bold">HOOFDSTUK 2</span>
+              <h3 class="text-lg sm:text-xl font-bold text-slate-900">Formal Email — Strikte Examenregels &amp; Voorbeeld</h3>
+            </div>
+
+            <div class="space-y-4 text-sm text-slate-700">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70">
+                  <h4 class="font-bold text-slate-900 mb-1">1. Subject Line (Onderwerp)</h4>
+                  <p>Kort, duidelijk en specifiek. Geen volledige zin met punt.</p>
+                  <p class="mt-2 text-xs font-medium text-emerald-700 bg-emerald-50 px-2.5 py-1.5 rounded-lg border border-emerald-200">
+                    ✓ Voorbeelden: <em>"Deadline assignment 5 HUM"</em> / <em>"Question about level test"</em>
+                  </p>
+                </div>
+
+                <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70">
+                  <h4 class="font-bold text-slate-900 mb-1">2. Salutation (Aanspreking — Brits Engels!)</h4>
+                  <p><strong>ALTIJD een komma</strong> na de aanspreking. In Brits Engels staat er <strong>GEEN punt</strong> achter Mr, Mrs of Ms!</p>
+                  <p class="mt-2 text-xs font-medium text-emerald-700 bg-emerald-50 px-2.5 py-1.5 rounded-lg border border-emerald-200">
+                    ✓ <em>Dear Ms Van Dierdonck,</em> / <em>Dear Mr Pauwels,</em> / <em>Dear Sir or Madam,</em>
+                  </p>
+                  <p class="mt-1.5 text-xs font-medium text-rose-700 bg-rose-50 px-2.5 py-1.5 rounded-lg border border-rose-200">
+                    ✗ Verboden: <em>Hi!, Hey!, Yo!, Dear Mr. Pauwels,</em>
+                  </p>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70">
+                <h4 class="font-bold text-slate-900 mb-2">3. Body (Kern &amp; Stijlregels)</h4>
+                <ul class="list-disc pl-5 space-y-1">
+                  <li>Verdeel je tekst in <strong>korte, logische alinea's</strong> (geen bullet points!).</li>
+                  <li>Blijf altijd beleefd, formeel en zakelijk. Vermijd samentrekkingen (gebruik liever <em>I am, I would, cannot</em> in zeer formele e-mails).</li>
+                  <li><strong>GEEN</strong> hoofdletters voor nadruk (CAPS zoals <em>URGENT</em>).</li>
+                  <li><strong>GEEN</strong> chat-afkortingen (<em>gonna, wanna, shoulda, imo, omg, u, thx</em>).</li>
+                  <li><strong>GEEN</strong> dubbele uitroep- of vraagtekens (<em>!!!!</em> of <em>??</em>) en <strong>GEEN</strong> emoji's.</li>
+                  <li>Het persoonlijk voornaamwoord <strong>"I"</strong> schrijf je <strong>ALTIJD met een hoofdletter</strong>.</li>
+                  <li><strong>Attachment (Bijlage):</strong> voeg nooit een bijlage toe zonder ernaar te verwijzen in de tekst: <em>"Please find attached..."</em> of <em>"I have attached my assignment to this email."</em></li>
+                </ul>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70">
+                  <h4 class="font-bold text-slate-900 mb-1">4. Closing (Slotgroet &amp; Ondertekening)</h4>
+                  <p><strong>ALTIJD gevolgd door een komma</strong>. Op de volgende regel noteer je je <strong>volledige naam + klas</strong>.</p>
+                  <p class="mt-2 text-xs font-medium text-emerald-700 bg-emerald-50 px-2.5 py-1.5 rounded-lg border border-emerald-200">
+                    ✓ <em>Kind regards,</em> / <em>Regards,</em> / <em>Yours sincerely,</em><br />
+                    <em>Anna Lievens, 5 HW</em>
+                  </p>
+                  <p class="mt-1.5 text-xs font-medium text-rose-700 bg-rose-50 px-2.5 py-1.5 rounded-lg border border-rose-200">
+                    ✗ Verboden: <em>Bye, Cheers, Greets, Love, Best</em>
+                  </p>
+                </div>
+
+                <!-- Voorbeeldmail -->
+                <div class="p-4 rounded-xl border border-brand-200 bg-brand-50/50">
+                  <h4 class="font-bold text-brand-900 mb-1.5 text-xs uppercase tracking-wider">Modelvoorbeeld Formal Email</h4>
+                  <div class="bg-white p-3.5 rounded-lg border border-slate-200 text-xs font-mono text-slate-800 space-y-2 leading-relaxed">
+                    <p><strong>Subject:</strong> Question about English level test</p>
+                    <p>Dear Ms Van Dierdonck,</p>
+                    <p>I am writing to ask for some clarification regarding the upcoming English level test next Tuesday. Unfortunately, I was absent last Thursday due to illness.</p>
+                    <p>Could you please let me know which chapters I need to prepare? I have attached my doctor's note to this email.</p>
+                    <p>Thank you in advance for your help.</p>
+                    <p>Kind regards,<br />Anna Lievens, 5 HW</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- HOOFDSTUK 3: UNIT 1 -->
+          <article data-chapter-card="ch3" class="summary-card bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm">
+            <div class="flex items-center gap-2.5 mb-4">
+              <span class="px-2.5 py-1 rounded-lg bg-blue-100 text-brand-800 text-xs font-bold">HOOFDSTUK 3</span>
+              <h3 class="text-lg sm:text-xl font-bold text-slate-900">Unit 1: Let me be your guide!</h3>
+            </div>
+
+            <div class="space-y-5 text-sm text-slate-700">
+              <!-- Second Conditional -->
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                <h4 class="font-bold text-slate-900 text-base mb-1">1. The Second Conditional (Onwerkelijke / Hypothetische situatie)</h4>
+                <p class="mb-2"><strong>Vorm:</strong> <code class="bg-white px-2 py-0.5 rounded border border-slate-300 text-brand-800 font-semibold">If + subject + past simple, subject + would(n't) + infinitive</code></p>
+                <ul class="list-disc pl-5 space-y-1">
+                  <li><strong>Gebruik:</strong> Voor denkbeeldige, onwaarschijnlijke situaties in het heden of de toekomst, en om beleefd <strong>advies te geven</strong>.</li>
+                  <li><strong>Adviesformule:</strong> <em>"If I <strong>were</strong> you, I <strong>would visit</strong> the Belfry early in the morning."</em> (Let op: na <em>If I / he / she / it</em> gebruikt men in formeel/correct Engels meestal <strong>were</strong> in plaats van <em>was</em>).</li>
+                  <li><em>"If we <strong>had</strong> more time, we <strong>wouldn't skip</strong> the boat tour."</em></li>
+                </ul>
+              </div>
+
+              <!-- Travel Advice Phrases & Sympathy -->
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="p-4 rounded-xl border border-slate-200">
+                  <h4 class="font-bold text-slate-900 mb-2">2. Travel Advice: Suggesties vs. Sterk Advies</h4>
+                  <p class="text-xs font-bold uppercase text-brand-700 mb-1">Zachte suggesties (Suggestions):</p>
+                  <ul class="list-disc pl-5 text-xs space-y-1 mb-3">
+                    <li>It's worth a visit / It's worth the effort (+ -ing)</li>
+                    <li>I'd recommend (+ -ing / noun)</li>
+                    <li>You might want to... / It's advisable to...</li>
+                    <li>It's a good idea to... / Try to...</li>
+                    <li>You should / could also... / In my opinion, you should...</li>
+                  </ul>
+                  <p class="text-xs font-bold uppercase text-rose-700 mb-1">Sterk advies (Strong advice):</p>
+                  <ul class="list-disc pl-5 text-xs space-y-1">
+                    <li>It's a must-see! / Don't miss...</li>
+                    <li>You must bring... / You have (got) to...</li>
+                    <li>Make sure you... / Be aware that...</li>
+                  </ul>
+                </div>
+
+                <div class="p-4 rounded-xl border border-slate-200">
+                  <h4 class="font-bold text-slate-900 mb-2">3. Showing Sympathy &amp; Guided Tour Structuur</h4>
+                  <p class="text-xs font-bold uppercase text-slate-500 mb-1">Medeleven tonen (Showing Sympathy):</p>
+                  <ul class="list-disc pl-5 text-xs space-y-1 mb-3">
+                    <li><em>"I understand how frustrating that must have been."</em></li>
+                    <li><em>"That sounds like a real disappointment."</em></li>
+                    <li><em>"I feel terribly sorry for you."</em></li>
+                    <li><em>"What a shame / pity!"</em></li>
+                  </ul>
+                  <p class="text-xs font-bold uppercase text-slate-500 mb-1">6 Stappen van een Guided Tour:</p>
+                  <ol class="list-decimal pl-5 text-xs space-y-0.5 font-medium">
+                    <li>Welcome the tourists</li>
+                    <li>Introduce the city / destination</li>
+                    <li>Sightseeing (highlights &amp; landmarks)</li>
+                    <li>Options (eating, activities, entertainment)</li>
+                    <li>Useful tips (safety, transport, money)</li>
+                    <li>Say goodbye</li>
+                  </ol>
+                </div>
+              </div>
+
+              <!-- Descriptive Adjectives -->
+              <div class="p-4 rounded-xl border border-slate-200">
+                <h4 class="font-bold text-slate-900 mb-2">4. Descriptive Adjectives &amp; Connotations (Bijvoeglijke naamwoorden)</h4>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                  <div class="p-3 rounded-lg bg-emerald-50 border border-emerald-200">
+                    <span class="font-bold text-emerald-900 block mb-1">Positieve bijklank (+)</span>
+                    iconic, breathtaking (adembenemend), scenic (schilderachtig), picturesque, stunning (prachtig), lively, peaceful, charming, cosmopolitan, unique, notable, prominent, convenient (handig/gunstig gelegen)
+                  </div>
+                  <div class="p-3 rounded-lg bg-slate-100 border border-slate-200">
+                    <span class="font-bold text-slate-900 block mb-1">Neutrale bijklank (=)</span>
+                    historic (historisch belangrijk), ancient (oudheid), modern, man-made (door de mens gemaakt), arid (droog/dor)
+                  </div>
+                  <div class="p-3 rounded-lg bg-rose-50 border border-rose-200">
+                    <span class="font-bold text-rose-900 block mb-1">Negatieve bijklank (-)</span>
+                    touristy (te toeristisch), crowded (overvol), noisy, overpriced (veel te duur), boring, notorious (berucht), infamous (berucht om iets slechts)
+                  </div>
+                </div>
+              </div>
+
+              <!-- Comparatives & Superlatives + Kernwoordenschat -->
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                  <h4 class="font-bold text-slate-900 mb-2">5. Comparatives &amp; Superlatives (Trappen van vergelijking)</h4>
+                  <ul class="text-xs space-y-1.5">
+                    <li><strong>Korte adjectieven (1 lettergreep, of 2 op -y):</strong> <code>-er (than)</code> / <code>the -est</code><br />
+                    <em>tall → taller → the tallest</em> | <em>big → bigger → the biggest</em> (verdubbeling!) | <em>dirty → dirtier → the dirtiest</em> (y → i)</li>
+                    <li><strong>Lange adjectieven (2+ lettergrepen):</strong> <code>more ... (than)</code> / <code>the most ...</code><br />
+                    <em>famous → more famous → the most famous</em> | <em>interesting → more interesting → the most interesting</em></li>
+                    <li><strong>Onregelmatig:</strong> <em>good → better → the best</em> | <em>bad → worse → the worst</em> | <em>far → further/farther → the furthest/farthest</em></li>
+                  </ul>
+                </div>
+
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                  <h4 class="font-bold text-slate-900 mb-2">6. Kernwoordenschat &amp; Leesstrategieën Unit 1</h4>
+                  <ul class="text-xs space-y-1.5">
+                    <li><strong>Skimming:</strong> Snel door een reisgids bladeren om de algemene hoofdgedachte te vatten (titels, tussenkopjes, foto's).</li>
+                    <li><strong>Scanning:</strong> Gericht zoeken naar specifieke informatie (bv. openingsuren, toegangsprijs, adres).</li>
+                    <li><strong>Landmarks &amp; Vocabulary:</strong> <em>a landmark</em> (herkenningspunt), <em>a must-see</em>, <em>itinerary</em> (reisroute), <em>to wander around</em> (rondslenteren), <em>to book in advance</em>.</li>
+                    <li><strong>Time telling:</strong> 3:45 = <em>a quarter to four</em> | 4:15 = <em>a quarter past four</em> | 4:30 = <em>half past four</em>.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- HOOFDSTUK 4: UNIT 2 -->
+          <article data-chapter-card="ch4" class="summary-card bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm">
+            <div class="flex items-center gap-2.5 mb-4">
+              <span class="px-2.5 py-1 rounded-lg bg-blue-100 text-brand-800 text-xs font-bold">HOOFDSTUK 4</span>
+              <h3 class="text-lg sm:text-xl font-bold text-slate-900">Unit 2: It's in the game!</h3>
+            </div>
+
+            <div class="space-y-5 text-sm text-slate-700">
+              <!-- Play / Go / Do -->
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                <h4 class="font-bold text-slate-900 mb-2">1. To play / To go / To do + Sport</h4>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                  <div class="bg-white p-3 rounded-lg border border-slate-200">
+                    <span class="font-bold text-brand-800 text-sm block mb-1">TO PLAY</span>
+                    Competitieve team- en balsporten (met een bal, puck of tegenstander).<br />
+                    <em>play golf, play volleyball, play ice hockey, play badminton, play chess</em>
+                  </div>
+                  <div class="bg-white p-3 rounded-lg border border-slate-200">
+                    <span class="font-bold text-brand-800 text-sm block mb-1">TO GO</span>
+                    Sporten en buitenactiviteiten die eindigen op <strong>-ing</strong> (je gaat ergens naartoe om het te doen).<br />
+                    <em>go fishing, go hiking, go skiing, go swimming, go cycling, go kayaking</em>
+                  </div>
+                  <div class="bg-white p-3 rounded-lg border border-slate-200">
+                    <span class="font-bold text-brand-800 text-sm block mb-1">TO DO</span>
+                    Recreatieve, individuele sporten en vechtsporten (geen bal, niet op -ing).<br />
+                    <em>do aerobics, do judo, do gymnastics, do karate, do yoga, do athletics</em>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Modals -->
+              <div class="p-4 rounded-xl border border-slate-200">
+                <h4 class="font-bold text-slate-900 mb-2">2. Modals: Permission, Prohibition &amp; Obligation (Zeer belangrijk!)</h4>
+                <div class="overflow-x-auto">
+                  <table class="w-full text-left text-xs border-collapse">
+                    <thead>
+                      <tr class="bg-slate-100 text-slate-800 border-b border-slate-200">
+                        <th class="p-2.5 font-bold">Betekenis</th>
+                        <th class="p-2.5 font-bold">Hulpwerkwoorden (Modals)</th>
+                        <th class="p-2.5 font-bold">Voorbeeldzin</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200">
+                      <tr>
+                        <td class="p-2.5 font-semibold text-emerald-700">Permission (Toestemming)</td>
+                        <td class="p-2.5 font-mono">can / be allowed to</td>
+                        <td class="p-2.5"><em>Goalkeepers <strong>can</strong> touch the ball with their hands inside the penalty area.</em></td>
+                      </tr>
+                      <tr>
+                        <td class="p-2.5 font-semibold text-rose-700">Prohibition (Verbod = MAG NIET)</td>
+                        <td class="p-2.5 font-mono">cannot / can't / not be allowed to / <strong>mustn't</strong></td>
+                        <td class="p-2.5"><em>You <strong>mustn't</strong> dive into the shallow end of the pool!</em></td>
+                      </tr>
+                      <tr>
+                        <td class="p-2.5 font-semibold text-brand-800">Obligation (Verplichting = MOET)</td>
+                        <td class="p-2.5 font-mono">must / have to / have got to / need to</td>
+                        <td class="p-2.5"><em>Players <strong>have to</strong> wear shin guards during an official match.</em></td>
+                      </tr>
+                      <tr class="bg-amber-50/60">
+                        <td class="p-2.5 font-semibold text-amber-800">No Obligation (Geen verplichting = HOEFT NIET)</td>
+                        <td class="p-2.5 font-mono"><strong>don't have to</strong> / don't need to / <strong>needn't</strong></td>
+                        <td class="p-2.5"><em>You <strong>don't have to</strong> bring your own racket; you can rent one here.</em></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p class="mt-2 text-xs text-rose-700 font-semibold">
+                  ⚠️ Examenvalkuil: <em>mustn't</em> betekent "het is verboden (mag niet)", terwijl <em>don't have to / needn't</em> betekent "het is niet verplicht (hoeft niet)".
+                </p>
+              </div>
+
+              <!-- Present Simple, Imperatives & Movement -->
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                  <h4 class="font-bold text-slate-900 mb-1.5">3. Present Simple &amp; Brits Engels bij Sportteams</h4>
+                  <ul class="text-xs space-y-1.5 list-disc pl-4">
+                    <li><strong>Gewoontes / routines:</strong> <em>She trains four times a week.</em></li>
+                    <li><strong>Algemene feiten:</strong> <em>The stadium has 90,000 seats.</em></li>
+                    <li><strong>Live sportverslaggeving (opeenvolgende acties):</strong> <em>"Wilson skips past his man and powers in a shot!"</em></li>
+                    <li><strong>Teamnamen in Brits Engels:</strong> Krijgen een <strong>meervoudswerkwoord</strong>! Bv. <em>"Chelsea <strong>were</strong> defeated"</em>, <em>"Liverpool <strong>have</strong> won the cup"</em>.</li>
+                  </ul>
+                </div>
+
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                  <h4 class="font-bold text-slate-900 mb-1.5">4. Imperatives, Movement &amp; Linking Words</h4>
+                  <ul class="text-xs space-y-1.5 list-disc pl-4">
+                    <li><strong>Imperatives (Gebiedende wijs):</strong> Stam van het werkwoord zonder onderwerp (<em>"Stretch your legs!"</em>) of met <em>Don't</em> (<em>"Don't touch the net!"</em>).</li>
+                    <li><strong>Verbs of Movement:</strong> <em>bend</em> (buigen), <em>crawl</em> (kruipen), <em>hop</em> (hinkelen), <em>jump</em>, <em>kneel</em> (knielen), <em>lie down</em>, <em>lift</em>, <em>lunge</em> (uitvalspas), <em>pull</em>, <em>push</em>, <em>reach</em> (reiken), <em>skip</em> (touwtjespringen/huppelen), <em>stretch</em>, <em>swing</em>.</li>
+                    <li><strong>Linking Words of Sequence:</strong> <em>First, To begin/start with, Secondly, Then, Next, After this/that, Following that, Once you've finished, Finally, Lastly.</em></li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- Weird Sports, Dictionary & Vocabulary -->
+              <div class="p-4 rounded-xl border border-slate-200">
+                <h4 class="font-bold text-slate-900 mb-2">5. Weird/Extreme Sports, Dictionary &amp; Kernwoordenschat Unit 2</h4>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                  <div>
+                    <p class="font-semibold text-slate-800 mb-1">Weird &amp; Extreme Sports + Gewichten:</p>
+                    <p class="mb-2">Axe throwing, Bossaball, Cheese rolling, Extreme ironing, Giant pumpkin kayaking, Parkour, Underwater football, Zorbing.</p>
+                    <p class="bg-blue-50 text-brand-900 p-2 rounded-lg border border-blue-200 font-medium">
+                      <strong>Gewichten:</strong> 1 lb (pound) ≈ 0,5 kg (454 g) | 1 oz (ounce) ≈ 30 g (28,35 g)
+                    </p>
+                    <p class="mt-2"><strong>Monolingual Dictionary gebruiken:</strong> 1) Bepaal eerst de woordsoort (<em>noun, verb, adjective</em>), 2) Kies de juiste betekenis in de context, 3) Bekijk voorbeeldzinnen en fonetische uitspraak.</p>
+                  </div>
+                  <div>
+                    <p class="font-semibold text-slate-800 mb-1">Equipment (Uitrusting) &amp; Pitches/Fields (Terreinen):</p>
+                    <ul class="list-disc pl-4 space-y-1">
+                      <li><strong>Equipment:</strong> <em>shuttlecock</em> (pluimpje bij badminton), <em>racket</em> (tennis/badminton), <em>club</em> (golfclub), <em>bat</em> (baseball/tafeltennis), <em>bullseye</em> (roos bij darts/boogschieten), <em>goggles</em> (zwembril), <em>shin guards</em> (scheenbeschermers).</li>
+                      <li><strong>Pitches &amp; Courts:</strong> <em>ice rink</em> (schaatsbaan), <em>golf course</em> (golfterrein), <em>rugby / football pitch</em> (grasveld), <em>tennis / basketball court</em>, <em>velodrome</em> (wielerpiste), <em>ski piste / slope</em>, <em>boxing ring</em>, <em>athletics track</em>.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- HOOFDSTUK 5: IRREGULAR VERBS -->
+          <article data-chapter-card="ch5" class="summary-card bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+              <div class="flex items-center gap-2.5">
+                <span class="px-2.5 py-1 rounded-lg bg-blue-100 text-brand-800 text-xs font-bold">HOOFDSTUK 5</span>
+                <h3 class="text-lg sm:text-xl font-bold text-slate-900">Irregular Verbs (Onregelmatige Werkwoorden)</h3>
+              </div>
+              <input
+                type="text"
+                id="verb-filter"
+                oninput="filterIrregularVerbs()"
+                placeholder="Filter werkwoord (bv. catch, caught, vangen)..."
+                class="w-full sm:w-64 px-3 py-1.5 text-xs bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-600"
+              />
+            </div>
+
+            <div class="overflow-x-auto max-h-96 border border-slate-200 rounded-xl">
+              <table class="w-full text-left text-xs border-collapse">
+                <thead class="bg-slate-100 text-slate-800 sticky top-0 border-b border-slate-200">
+                  <tr>
+                    <th class="p-3 font-bold">Infinitive</th>
+                    <th class="p-3 font-bold">Past Simple</th>
+                    <th class="p-3 font-bold">Past Participle</th>
+                    <th class="p-3 font-bold">Nederlandse vertaling</th>
+                  </tr>
+                </thead>
+                <tbody id="irregular-verbs-tbody" class="divide-y divide-slate-200 bg-white">
+                  <!-- Wordt dynamisch gevuld via JS -->
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- HOOFDSTUK 6: ENGLISH SURVIVAL GUIDE -->
+          <article data-chapter-card="ch6" class="summary-card bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm">
+            <div class="flex items-center gap-2.5 mb-4">
+              <span class="px-2.5 py-1 rounded-lg bg-blue-100 text-brand-800 text-xs font-bold">HOOFDSTUK 6</span>
+              <h3 class="text-lg sm:text-xl font-bold text-slate-900">English Survival Guide — Tenses, False Friends &amp; Confusing Words</h3>
+            </div>
+
+            <div class="space-y-5 text-sm text-slate-700">
+              <!-- Tenses -->
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                <h4 class="font-bold text-slate-900 mb-2">1. Overzicht van de belangrijkste Tenses</h4>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                  <div class="bg-white p-3 rounded-lg border border-slate-200">
+                    <strong>Present Simple:</strong> gewoontes, feiten, dienstregelingen (<em>She works</em>).<br />
+                    <strong>Present Continuous:</strong> nu aan de gang, tijdelijk, geplande afspraak (<em>She is working</em>).
+                  </div>
+                  <div class="bg-white p-3 rounded-lg border border-slate-200">
+                    <strong>Past Simple:</strong> afgewerkt in het verleden + specifiek tijdstip (<em>yesterday, in 2022, ago</em> → <em>She worked</em>).<br />
+                    <strong>Past Continuous:</strong> aan de gang op een bepaald moment in het verleden (<em>She was working when I called</em>).
+                  </div>
+                  <div class="bg-white p-3 rounded-lg border border-slate-200">
+                    <strong>Present Perfect Simple:</strong> link heden-verleden, resultaat of ervaring zonder specifiek tijdstip (<em>ever, never, yet, already, just</em> → <em>She has worked</em>).<br />
+                    <strong>Present Perfect Continuous:</strong> nadruk op duur tot nu (<em>for, since</em> → <em>She has been working for 3 hours</em>).
+                  </div>
+                  <div class="bg-white p-3 rounded-lg border border-slate-200">
+                    <strong>Past Perfect:</strong> gebeurde vóór een ander moment in het verleden (<em>had + past participle</em> → <em>The train had left when I arrived</em>).<br />
+                    <strong>Future:</strong> <em>will</em> (beslissing op het moment zelf / voorspelling), <em>be going to</em> (plan / bewijs), <em>Present Continuous</em> (vaste afspraak).
+                  </div>
+                </div>
+              </div>
+
+              <!-- Date, Time & Measurements -->
+              <div class="p-4 rounded-xl border border-slate-200">
+                <h4 class="font-bold text-slate-900 mb-1.5">2. Date, Time, Capitalisation &amp; Measurements</h4>
+                <ul class="text-xs space-y-1.5 list-disc pl-5">
+                  <li><strong>Datum (Brits Engels):</strong> <em>15th August 2030</em> (uitgesproken als: <em>"the fifteenth of August twenty thirty"</em>).</li>
+                  <li><strong>Hoofdletters:</strong> Dagen (<em>Monday</em>), maanden (<em>August</em>), talen/nationaliteiten (<em>English, Belgian</em>) en het woord <em>I</em> krijgen <strong>WEL</strong> een hoofdletter. Seizoenen (<em>spring, summer, autumn, winter</em>) krijgen <strong>GEEN</strong> hoofdletter!</li>
+                  <li><strong>Afstanden &amp; Temperatuur:</strong> 1 inch ≈ 2,54 cm | 1 foot (12 inches) ≈ 30,5 cm | 1 yard (3 feet) ≈ 0,91 m | 1 mile ≈ 1,6 km. Temperatuur in UK/Europa in °C (Celsius), in de VS in °F (Fahrenheit; 32°F = 0°C).</li>
+                </ul>
+              </div>
+
+              <!-- False Friends -->
+              <div class="p-4 rounded-xl border border-slate-200">
+                <h4 class="font-bold text-slate-900 mb-2">3. False Friends (Valse Vrienden)</h4>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                  <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200"><strong>solicitor</strong> = advocaat (UK) ↔ <strong>advocate</strong> = voorstander / pleitbezorger</div>
+                  <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200"><strong>bleak</strong> = somber / troosteloos ↔ <strong>pale</strong> = bleek (gezicht)</div>
+                  <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200"><strong>brutal</strong> = wreed / gewelddadig ↔ <strong>impudent / cheeky</strong> = brutaal</div>
+                  <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200"><strong>carton</strong> = drankkarton / doosje ↔ <strong>cardboard</strong> = karton (materiaal)</div>
+                  <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200"><strong>camping</strong> = het kamperen ↔ <strong>campsite</strong> = campingterrein</div>
+                  <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200"><strong>concurrence</strong> = samenloop / overeenstemming ↔ <strong>competition</strong> = concurrentie</div>
+                  <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200"><strong>undertaker</strong> = begrafenisondernemer ↔ <strong>entrepreneur</strong> = ondernemer</div>
+                  <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200"><strong>actual</strong> = werkelijk / feitelijk ↔ <strong>current</strong> = actueel / huidig</div>
+                  <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200"><strong>factory</strong> = fabriek ↔ <strong>fabric</strong> = stof / textiel</div>
+                  <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200"><strong>isolation</strong> = afzondering ↔ <strong>insulation</strong> = isolatie (warmte/geluid)</div>
+                </div>
+              </div>
+
+              <!-- Confusing Pairs -->
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                <h4 class="font-bold text-slate-900 mb-2">4. Confusing Pairs &amp; 1 vs. 2 Words</h4>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
+                  <p>• <strong>then</strong> (toen / daarna) vs. <strong>than</strong> (dan, bij vergelijking: <em>bigger than</em>)</p>
+                  <p>• <strong>to</strong> (naar / te) vs. <strong>too</strong> (te veel / ook: <em>too expensive, me too</em>)</p>
+                  <p>• <strong>-ful</strong> (achtervoegsel met 1 L: <em>beautiful, careful</em>) vs. <strong>full</strong> (vol, 2 L'en)</p>
+                  <p>• <strong>lose</strong> (verliezen) vs. <strong>loose</strong> (loszittend)</p>
+                  <p>• <strong>their</strong> (hun) vs. <strong>there</strong> (daar) vs. <strong>they're</strong> (they are)</p>
+                  <p>• <strong>its</strong> (zijn/haar bezittelijk) vs. <strong>it's</strong> (it is / it has)</p>
+                  <p>• <strong>your</strong> (jouw) vs. <strong>you're</strong> (you are)</p>
+                  <p>• <strong>lie</strong> (liggen: <em>lie - lay - lain</em>) vs. <strong>lay</strong> (leggen: <em>lay - laid - laid</em>)</p>
+                  <p>• <strong>altogether</strong> (al met al / helemaal) vs. <strong>all together</strong> (allemaal samen)</p>
+                  <p>• <strong>everyday</strong> (alledaags, adjectief) vs. <strong>every day</strong> (elke dag)</p>
+                  <p>• <strong>advice</strong> (het advies, noun) vs. <strong>advise</strong> (adviseren, verb)</p>
+                  <p>• <strong>practice</strong> (de oefening, noun) vs. <strong>practise</strong> (oefenen, verb UK)</p>
+                  <p>• <strong>affect</strong> (beïnvloeden, verb) vs. <strong>effect</strong> (het gevolg/effect, noun)</p>
+                  <p>• <strong>between</strong> (tussen 2) vs. <strong>among</strong> (tussen 3 of meer)</p>
+                  <p>• <strong>amount</strong> (hoeveelheid, ontelbaar: <em>amount of water</em>) vs. <strong>number</strong> (aantal, telbaar: <em>number of students</em>)</p>
+                  <p>• <strong>i.e.</strong> (<em>id est</em> = dat wil zeggen) vs. <strong>e.g.</strong> (<em>exempli gratia</em> = bijvoorbeeld)</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- HOOFDSTUK 7: UNIT 3 & UNIT 4 -->
+          <article data-chapter-card="ch7" class="summary-card bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm">
+            <div class="flex items-center gap-2.5 mb-4">
+              <span class="px-2.5 py-1 rounded-lg bg-blue-100 text-brand-800 text-xs font-bold">HOOFDSTUK 7</span>
+              <h3 class="text-lg sm:text-xl font-bold text-slate-900">Extra Overzicht: Unit 3 (Click and buy) &amp; Unit 4 (Modern times)</h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-slate-700">
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                <h4 class="font-bold text-slate-900 text-sm">Unit 3: Click and buy (Online Shopping)</h4>
+                <p><strong>Woordenschat:</strong> <em>checkout, shopping basket/cart, voucher/discount code, refund (terugbetaling), warranty/guarantee, receipt, out of stock, delivery charges, customer service, parcel.</em></p>
+                <p><strong>Present Perfect Simple vs. Continuous:</strong></p>
+                <ul class="list-disc pl-4 space-y-1">
+                  <li><strong>Simple:</strong> Nadruk op resultaat of afgewerkt feit (<em>"I have already ordered the shoes."</em>).</li>
+                  <li><strong>Continuous:</strong> Nadruk op duur van een actie die nog bezig is (<em>"I have been waiting for my parcel for two weeks."</em>).</li>
+                </ul>
+                <p><strong>Klachtenmail (Complaint Email):</strong> Formele aanhef, vermeld ordernummer en datum, leg het probleem rustig en zakelijk uit, vraag een concrete oplossing (<em>a full refund</em> of <em>a replacement</em>), sluit formeel af.</p>
+              </div>
+
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                <h4 class="font-bold text-slate-900 text-sm">Unit 4: Modern times (Inventions &amp; Design)</h4>
+                <p><strong>Modals of Ability:</strong> <em>can / can't</em> (heden), <em>could / couldn't</em> (verleden), <em>be able to</em> (alle tijden, bv. <em>will be able to, have been able to</em>).</p>
+                <p><strong>Passive Voice (Lijdende vorm):</strong> <code class="bg-white px-1.5 py-0.5 rounded border">to be + past participle (+ by ...)</code><br />
+                <em>Active:</em> "Alexander Fleming discovered penicillin in 1928."<br />
+                <em>Passive:</em> "Penicillin <strong>was discovered by</strong> Alexander Fleming in 1928."</p>
+                <p><strong>Shapes, Materials &amp; Measurements:</strong> <em>rectangular, spherical, cylindrical, triangular; wooden, steel, glass, plastic</em>. Gebruik een koppelteken (hyphen) in samengestelde adjectieven vóór een zelfstandig naamwoord: <em>"a <strong>66-metre</strong> spire"</em> (enkelvoud!).</p>
+                <p><strong>Pitching Tips:</strong> Begin met een sterke hook, benoem het probleem en jouw oplossing (USP), gebruik enthousiaste lichaamstaal en eindig met een duidelijke call-to-action.</p>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- ONDERDEEL 2: ENORME OEFENTOETS (60 VRAGEN)                -->
+    <!-- ========================================================= -->
+    <section id="section-quiz" class="hidden fade-in">
+      <!-- Bovenbalk Toets met Filters & Scoreteller -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 mb-6 shadow-sm">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-200">
+          <div>
+            <h2 class="text-xl font-bold text-slate-900">Enorme Oefentoets — 60 Examenvragen</h2>
+            <p class="text-sm text-slate-600 mt-0.5">
+              Oefen alle onderdelen: 25 meerkeuzevragen, 20 gesloten vragen (Juist/Fout &amp; Invul) en 15 open examenvragen.
+            </p>
+          </div>
+
+          <!-- Live Score & Actieknoppen -->
+          <div class="flex flex-wrap items-center gap-3">
+            <div class="bg-brand-50 border border-brand-200 px-4 py-2 rounded-xl flex items-center gap-2.5">
+              <span class="text-xs font-semibold text-brand-800 uppercase">Score (Deel 1 &amp; 2):</span>
+              <span id="live-score-display" class="text-base font-extrabold text-brand-900">0 / 45</span>
+            </div>
+            <button
+              onclick="gradeEntireQuiz()"
+              class="px-4 py-2.5 rounded-xl bg-brand-800 hover:bg-brand-900 text-white text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer"
+            >
+              Verbeter volledige toets
+            </button>
+            <button
+              onclick="resetQuiz()"
+              class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold transition cursor-pointer"
+            >
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <!-- Filterknoppen per onderdeel -->
+        <div class="flex flex-wrap gap-2 pt-4">
+          <button onclick="filterQuizPart('all')" data-qfilter="all" class="qfilter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-brand-800 text-white transition cursor-pointer">
+            Alle 60 vragen
+          </button>
+          <button onclick="filterQuizPart('mc')" data-qfilter="mc" class="qfilter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
+            Deel 1: 25 Meerkeuzevragen
+          </button>
+          <button onclick="filterQuizPart('closed')" data-qfilter="closed" class="qfilter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
+            Deel 2: 20 Gesloten Vragen (10 J/F + 10 Invul)
+          </button>
+          <button onclick="filterQuizPart('open')" data-qfilter="open" class="qfilter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
+            Deel 3: 15 Open Vragen
+          </button>
+        </div>
+
+        <!-- Resultaatbanner na nakijken -->
+        <div id="quiz-summary-banner" class="hidden mt-4 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-950 text-sm"></div>
+      </div>
+
+      <!-- Container voor de 60 vragen -->
+      <div id="quiz-questions-container" class="space-y-5">
+        <!-- Wordt dynamisch gerenderd door JavaScript -->
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- ONDERDEEL 3: GRATIS AI STUDIECOACH (ZONDER API-CODE)       -->
+    <!-- ========================================================= -->
+    <section id="section-ai" class="hidden fade-in">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col" style="min-height: 72vh;">
+        <!-- Chat Header -->
+        <div class="p-4 sm:p-5 bg-slate-900 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-brand-600 flex items-center justify-center font-bold text-white shadow">
+              AI
+            </div>
+            <div>
+              <h2 class="text-base sm:text-lg font-bold">Gratis AI Studiecoach — Engels 5e Jaar</h2>
+              <p class="text-xs text-slate-300">
+                Direct hulp bij grammatica, e-mailcontrole en oefenvragen • 100% klaar zonder API-key
+              </p>
+            </div>
+          </div>
+          <button
+            onclick="clearAiChat()"
+            class="self-start sm:self-auto px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 border border-slate-700 transition cursor-pointer"
+          >
+            Gesprek wissen
+          </button>
+        </div>
+
+        <!-- Snelstart Voorbeeldvragen -->
+        <div class="px-4 py-3 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center gap-2">
+          <span class="text-xs font-semibold text-slate-500 mr-1">Snelstart:</span>
+          <button onclick="sendQuickPrompt('Leg het verschil uit tussen mustn\'t en don\'t have to met voorbeelden.')" class="text-xs bg-white hover:bg-brand-50 text-slate-700 hover:text-brand-800 border border-slate-200 px-3 py-1.5 rounded-full transition cursor-pointer">
+            Verschil mustn't vs. don't have to
+          </button>
+          <button onclick="sendQuickPrompt('Controleer mijn formele e-mail:\nSubject: test\nHey Ms. Van Dierdonck\ni wanna ask when the english test is!!!! pls reply fast\nCheers, Milan')" class="text-xs bg-white hover:bg-brand-50 text-slate-700 hover:text-brand-800 border border-slate-200 px-3 py-1.5 rounded-full transition cursor-pointer">
+            Controleer voorbeeld e-mail
+          </button>
+          <button onclick="sendQuickPrompt('Geef mij 5 oefeningen op Irregular Verbs om te testen.')" class="text-xs bg-white hover:bg-brand-50 text-slate-700 hover:text-brand-800 border border-slate-200 px-3 py-1.5 rounded-full transition cursor-pointer">
+            Oefeningen Irregular Verbs
+          </button>
+          <button onclick="sendQuickPrompt('Hoe gebruik ik de Second Conditional om reisadvies te geven?')" class="text-xs bg-white hover:bg-brand-50 text-slate-700 hover:text-brand-800 border border-slate-200 px-3 py-1.5 rounded-full transition cursor-pointer">
+            Second Conditional uitleg
+          </button>
+          <button onclick="sendQuickPrompt('Wanneer gebruik ik play, go en do bij sporten?')" class="text-xs bg-white hover:bg-brand-50 text-slate-700 hover:text-brand-800 border border-slate-200 px-3 py-1.5 rounded-full transition cursor-pointer">
+            Play / Go / Do regels
+          </button>
+        </div>
+
+        <!-- Berichtenvenster -->
+        <div id="ai-chat-messages" class="flex-1 p-4 sm:p-6 space-y-4 overflow-y-auto max-h-[52vh] bg-slate-50/40">
+          <!-- Welkomstbericht -->
+          <div class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded-lg bg-brand-800 text-white flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">
+              AI
+            </div>
+            <div class="bg-white border border-slate-200 rounded-2xl rounded-tl-none p-4 text-sm text-slate-800 shadow-sm max-w-3xl leading-relaxed">
+              <p class="font-semibold text-slate-900 mb-1">Hallo! Ik ben jouw persoonlijke studiecoach voor Engels (5e jaar — New Strike 5 &amp; Survival Guide).</p>
+              <p>Stel mij gerust elke vraag over de leerstof, plak een zelfgeschreven <strong>Formal Email</strong> om te laten nakijken op examenregels, of vraag om extra oefenzinnen op grammatica en woordenschat.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Invoerbalk -->
+        <form onsubmit="handleAiSubmit(event)" class="p-4 bg-white border-t border-slate-200">
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <textarea
+              id="ai-user-input"
+              rows="2"
+              placeholder="Typ je vraag of plak hier je Engelse tekst / e-mail..."
+              class="flex-1 p-3 bg-slate-50 border border-slate-300 rounded-xl text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-600 resize-none"
+              onkeydown="if(event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); handleAiSubmit(event); }"
+            ></textarea>
+            <button
+              type="submit"
+              id="ai-send-btn"
+              class="px-5 py-3 rounded-xl bg-brand-800 hover:bg-brand-900 text-white text-sm font-semibold shadow-sm transition flex items-center justify-center gap-2 shrink-0 cursor-pointer"
+            >
+              <span>Verstuur</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-slate-200 py-4 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <span>Studie-applicatie Engels 5e Jaar Secundair • New Strike 5 &amp; English Survival Guide</span>
+      <span>Veel succes met je examen!</span>
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- VOLLEDIGE JAVASCRIPT LOGICA & DATA                        -->
+  <!-- ========================================================= -->
+  <script>
+    // ---------------------------------------------------------
+    // 1. HOOFDNAVIGATIE TUSSEN DE 3 ONDERDELEN
+    // ---------------------------------------------------------
+    function switchMainTab(tabName) {
+      const sections = ['summary', 'quiz', 'ai'];
+      sections.forEach(sec => {
+        const el = document.getElementById(`section-${sec}`);
+        const btn = document.getElementById(`nav-${sec}`);
+        if (sec === tabName) {
+          el.classList.remove('hidden');
+          btn.classList.remove('tab-inactive');
+          btn.classList.add('tab-active');
+        } else {
+          el.classList.add('hidden');
+          btn.classList.remove('tab-active');
+          btn.classList.add('tab-inactive');
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ---------------------------------------------------------
+    // 2. MEGA SAMENVATTING: HOOFDSTUKFILTER, ZOEKFUNCTIE & VERBS
+    // ---------------------------------------------------------
+    let activeChapter = 'all';
+
+    function selectChapter(chapterId) {
+      activeChapter = chapterId;
+      document.querySelectorAll('.chapter-btn').forEach(btn => {
+        if (btn.dataset.chapter === chapterId) {
+          btn.classList.add('chapter-btn-active');
+          btn.classList.remove('text-slate-700', 'hover:bg-slate-50');
+        } else {
+          btn.classList.remove('chapter-btn-active');
+          btn.classList.add('text-slate-700', 'hover:bg-slate-50');
+        }
+      });
+      filterSummaryContent();
+    }
+
+    function filterSummaryContent() {
+      const query = document.getElementById('summary-search').value.trim().toLowerCase();
+      const clearBtn = document.getElementById('clear-summary-search');
+      if (query.length > 0) {
+        clearBtn.classList.remove('hidden');
+      } else {
+        clearBtn.classList.add('hidden');
+      }
+
+      document.querySelectorAll('.summary-card').forEach(card => {
+        const chapterMatch = activeChapter === 'all' || card.dataset.chapterCard === activeChapter;
+        const textMatch = query === '' || card.innerText.toLowerCase().includes(query);
+        if (chapterMatch && textMatch) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    function clearSummarySearch() {
+      document.getElementById('summary-search').value = '';
+      filterSummaryContent();
+    }
+
+    // Uitgebreide lijst Irregular Verbs (New Strike 5)
+    const irregularVerbsData = [
+      ["be", "was / were", "been", "zijn"],
+      ["beat", "beat", "beaten", "slaan / verslaan"],
+      ["become", "became", "become", "worden"],
+      ["begin", "began", "begun", "beginnen"],
+      ["bend", "bent", "bent", "buigen"],
+      ["bet", "bet", "bet", "wedden"],
+      ["bite", "bit", "bitten", "bijten"],
+      ["blow", "blew", "blown", "blazen / waaien"],
+      ["break", "broke", "broken", "breken"],
+      ["bring", "brought", "brought", "brengen / meebrengen"],
+      ["build", "built", "built", "bouwen"],
+      ["burn", "burnt / burned", "burnt / burned", "branden / verbranden"],
+      ["buy", "bought", "bought", "kopen"],
+      ["catch", "caught", "caught", "vangen"],
+      ["choose", "chose", "chosen", "kiezen"],
+      ["come", "came", "come", "komen"],
+      ["cost", "cost", "cost", "kosten"],
+      ["cut", "cut", "cut", "snijden / knippen"],
+      ["dig", "dug", "dug", "graven"],
+      ["do", "did", "done", "doen"],
+      ["draw", "drew", "drawn", "tekenen / trekken"],
+      ["dream", "dreamt / dreamed", "dreamt / dreamed", "dromen"],
+      ["drink", "drank", "drunk", "drinken"],
+      ["drive", "drove", "driven", "rijden (auto)"],
+      ["eat", "ate", "eaten", "eten"],
+      ["fall", "fell", "fallen", "vallen"],
+      ["feed", "fed", "fed", "voeden"],
+      ["feel", "felt", "felt", "voelen"],
+      ["fight", "fought", "fought", "vechten"],
+      ["find", "found", "found", "vinden"],
+      ["fly", "flew", "flown", "vliegen"],
+      ["forbid", "forbade", "forbidden", "verbieden"],
+      ["forget", "forgot", "forgotten", "vergeten"],
+      ["forgive", "forgave", "forgiven", "vergeven"],
+      ["freeze", "froze", "frozen", "vriezen / bevriezen"],
+      ["get", "got", "got (US: gotten)", "krijgen / worden"],
+      ["give", "gave", "given", "geven"],
+      ["go", "went", "gone", "gaan"],
+      ["grow", "grew", "grown", "groeien / kweken"],
+      ["hang", "hung", "hung", "hangen"],
+      ["have", "had", "had", "hebben"],
+      ["hear", "heard", "heard", "horen"],
+      ["hide", "hid", "hidden", "verbergen / verstoppen"],
+      ["hit", "hit", "hit", "slaan / raken"],
+      ["hold", "held", "held", "vasthouden"],
+      ["hurt", "hurt", "hurt", "pijn doen / kwetsen"],
+      ["keep", "kept", "kept", "houden / bewaren"],
+      ["kneel", "knelt / kneeled", "knelt / kneeled", "knielen"],
+      ["know", "knew", "known", "weten / kennen"],
+      ["lay", "laid", "laid", "leggen"],
+      ["lead", "led", "led", "leiden"],
+      ["learn", "learnt / learned", "learnt / learned", "leren"],
+      ["leave", "left", "left", "verlaten / vertrekken"],
+      ["lend", "lent", "lent", "uitlenen (aan iemand)"],
+      ["let", "let", "let", "laten / toestaan"],
+      ["lie", "lay", "lain", "liggen"],
+      ["light", "lit / lighted", "lit / lighted", "aansteken / verlichten"],
+      ["lose", "lost", "lost", "verliezen"],
+      ["make", "made", "made", "maken"],
+      ["mean", "meant", "meant", "betekenen / bedoelen"],
+      ["meet", "met", "met", "ontmoeten"],
+      ["pay", "paid", "paid", "betalen"],
+      ["put", "put", "put", "zetten / leggen"],
+      ["read", "read (/red/)", "read (/red/)", "lezen"],
+      ["ride", "rode", "ridden", "rijden (fiets/paard)"],
+      ["ring", "rang", "rung", "bellen / rinkelen"],
+      ["rise", "rose", "risen", "stijgen / opkomen"],
+      ["run", "ran", "run", "lopen / rennen"],
+      ["say", "said", "said", "zeggen"],
+      ["see", "saw", "seen", "zien"],
+      ["sell", "sold", "sold", "verkopen"],
+      ["send", "sent", "sent", "sturen / zenden"],
+      ["set", "set", "set", "zetten / instellen"],
+      ["shake", "shook", "shaken", "schudden"],
+      ["shine", "shone", "shone", "schijnen"],
+      ["shoot", "shot", "shot", "schieten"],
+      ["show", "showed", "shown", "tonen / laten zien"],
+      ["shut", "shut", "shut", "sluiten"],
+      ["sing", "sang", "sung", "zingen"],
+      ["sink", "sank", "sunk", "zinken"],
+      ["sit", "sat", "sat", "zitten"],
+      ["sleep", "slept", "slept", "slapen"],
+      ["slide", "slid", "slid", "glijden"],
+      ["speak", "spoke", "spoken", "spreken"],
+      ["spend", "spent", "spent", "doorbrengen / uitgeven"],
+      ["stand", "stood", "stood", "staan"],
+      ["steal", "stole", "stolen", "stelen"],
+      ["stick", "stuck", "stuck", "plakken / steken"],
+      ["strike", "struck", "struck", "slaan / toeslaan"],
+      ["swim", "swam", "swum", "zwemmen"],
+      ["swing", "swung", "swung", "zwaaien / schommelen"],
+      ["take", "took", "taken", "nemen"],
+      ["teach", "taught", "taught", "onderwijzen / lesgeven"],
+      ["tear", "tore", "torn", "scheuren"],
+      ["tell", "told", "told", "vertellen"],
+      ["think", "thought", "thought", "denken"],
+      ["throw", "threw", "thrown", "gooien / werpen"],
+      ["understand", "understood", "understood", "begrijpen"],
+      ["wake", "woke", "woken", "wakker worden"],
+      ["wear", "wore", "worn", "dragen (kledij)"],
+      ["win", "won", "won", "winnen"],
+      ["write", "wrote", "written", "schrijven"]
+    ];
+
+    function renderIrregularVerbs(filter = '') {
+      const tbody = document.getElementById('irregular-verbs-tbody');
+      const q = filter.trim().toLowerCase();
+      const filtered = irregularVerbsData.filter(row =>
+        row.some(cell => cell.toLowerCase().includes(q))
+      );
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" class="p-4 text-center text-slate-500">Geen werkwoorden gevonden voor "${filter}".</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(([inf, past, pp, nl]) => `
+        <tr class="hover:bg-blue-50/40 transition">
+          <td class="p-2.5 font-semibold text-brand-900">${inf}</td>
+          <td class="p-2.5 font-mono text-slate-800">${past}</td>
+          <td class="p-2.5 font-mono text-slate-800">${pp}</td>
+          <td class="p-2.5 text-slate-600">${nl}</td>
+        </tr>
+      `).join('');
+    }
+
+    function filterIrregularVerbs() {
+      const val = document.getElementById('verb-filter').value;
+      renderIrregularVerbs(val);
+    }
+
+    // ---------------------------------------------------------
+    // 3. ENORME OEFENTOETS: 60 VRAGEN DATA & INTERACTIVITEIT
+    // ---------------------------------------------------------
+    // Deel 1: 25 Meerkeuzevragen (id 1 - 25)
+    const mcQuestions = [
+      {
+        id: 1,
+        topic: "Unit 1 • Second Conditional",
+        question: "Complete the sentence: 'If I _____ you, I would book the tickets in advance.'",
+        options: ["am", "was", "were", "would be"],
+        correct: 2,
+        explanation: "In de Second Conditional gebruiken we 'If + past simple'. Bij 'If I were you' (advies geven) is 'were' de standaard correcte vorm in het Engels."
+      },
+      {
+        id: 2,
+        topic: "Unit 2 • Modals",
+        question: "Which sentence means: 'Het is NIET verplicht om een helm mee te brengen'?",
+        options: [
+          "You mustn't bring a helmet.",
+          "You don't have to bring a helmet.",
+          "You aren't allowed to bring a helmet.",
+          "You have to bring a helmet."
+        ],
+        correct: 1,
+        explanation: "'Don't have to' (of 'needn't') drukt afwezigheid van verplichting uit (het hoeft niet). 'Mustn't' betekent dat het verboden is!"
+      },
+      {
+        id: 3,
+        topic: "Formal Email • Salutation",
+        question: "Which salutation is 100% correct in a British formal email to your teacher, Mrs Van Dierdonck?",
+        options: [
+          "Dear Ms. Van Dierdonck,",
+          "Dear Ms Van Dierdonck,",
+          "Dear Ms Van Dierdonck!",
+          "Hello Mrs Van Dierdonck,"
+        ],
+        correct: 1,
+        explanation: "In Brits Engels staat er GEEN punt achter Mr/Mrs/Ms en volgt er ALTIJD een komma na de aanspreking."
+      },
+      {
+        id: 4,
+        topic: "Unit 2 • Play / Go / Do",
+        question: "Choose the correct verb: 'Every Sunday morning, my father _____ hiking in the Ardennes.'",
+        options: ["plays", "does", "goes", "makes"],
+        correct: 2,
+        explanation: "Voor sporten en buitenactiviteiten op -ing (hiking, skiing, swimming) gebruik je het werkwoord 'to go'."
+      },
+      {
+        id: 5,
+        topic: "Unit 1 • Descriptive Adjectives",
+        question: "Which adjective has a NEGATIVE connotation when describing a city?",
+        options: ["picturesque", "overpriced", "breathtaking", "scenic"],
+        correct: 1,
+        explanation: "'Overpriced' (veel te duur) heeft een negatieve bijklank. Picturesque, breathtaking en scenic zijn positief."
+      },
+      {
+        id: 6,
+        topic: "Survival Guide • False Friends",
+        question: "What is the correct English word for 'een campingterrein'?",
+        options: ["a camping", "a campsite", "a camp", "a camper"],
+        correct: 1,
+        explanation: "'Camping' is de activiteit (het kamperen). Het terrein zelf heet in het Engels 'a campsite'."
+      },
+      {
+        id: 7,
+        topic: "Unit 2 • British English & Teams",
+        question: "Complete the sports headline (British English): 'Liverpool _____ won the Champions League final!'",
+        options: ["has", "have", "is", "was"],
+        correct: 1,
+        explanation: "In Brits Engels worden sportteams als een groep spelers gezien en krijgen ze een meervoudswerkwoord ('Liverpool have won')."
+      },
+      {
+        id: 8,
+        topic: "Unit 1 • Comparatives & Superlatives",
+        question: "This is _____ museum I have ever visited!",
+        options: ["the most interesting", "the interestingest", "more interesting", "most interesting"],
+        correct: 0,
+        explanation: "'Interesting' is een lang adjectief (meerdere lettergrepen), dus de superlatief is 'the most interesting'."
+      },
+      {
+        id: 9,
+        topic: "Formal Email • Closing",
+        question: "How should you end a formal email when you know the recipient's name?",
+        options: [
+          "Cheers,\nLiam Peeters, 5 ADB",
+          "Kind regards,\nLiam Peeters, 5 ADB",
+          "Kind regards!\nLiam",
+          "Best wishes\nLiam Peeters"
+        ],
+        correct: 1,
+        explanation: "Sluit af met 'Kind regards,' (met komma!) gevolgd door je volledige naam en klas op de volgende regel."
+      },
+      {
+        id: 10,
+        topic: "Survival Guide • Confusing Words",
+        question: "Choose the correct option: 'My new trainers are much more comfortable _____ my old ones.'",
+        options: ["then", "than", "that", "as"],
+        correct: 1,
+        explanation: "Bij een vergelijking (more comfortable ...) gebruik je altijd 'than' (met een a). 'Then' betekent 'toen' of 'daarna'."
+      },
+      {
+        id: 11,
+        topic: "Unit 2 • Vocabulary (Equipment)",
+        question: "What do you hit over the net in a game of badminton?",
+        options: ["a puck", "a shuttlecock", "a bullseye", "a club"],
+        correct: 1,
+        explanation: "In badminton sla je met een racket tegen een 'shuttlecock' (pluimpje)."
+      },
+      {
+        id: 12,
+        topic: "Unit 1 • Travel Advice",
+        question: "Which phrase expresses STRONG advice rather than a gentle suggestion?",
+        options: [
+          "You might want to visit the cathedral.",
+          "It's a good idea to take a map.",
+          "It's a must-see! Don't miss it!",
+          "You could also try the local cheese."
+        ],
+        correct: 2,
+        explanation: "'It's a must-see!' en 'Don't miss...' zijn krachtige aanbevelingen (strong advice)."
+      },
+      {
+        id: 13,
+        topic: "Survival Guide • Capitalisation & Dates",
+        question: "Which date is written completely correctly in British English?",
+        options: [
+          "15th august 2030",
+          "15th August 2030",
+          "15th August 2030 in Summer",
+          "monday 15th August 2030"
+        ],
+        correct: 1,
+        explanation: "Maanden (August) en dagen (Monday) krijgen een hoofdletter, maar seizoenen (summer) krijgen GEEN hoofdletter."
+      },
+      {
+        id: 14,
+        topic: "Unit 2 • Play / Go / Do",
+        question: "Which combination is INCORRECT?",
+        options: ["do judo", "play golf", "go gymnastics", "go fishing"],
+        correct: 2,
+        explanation: "Gymnastics eindigt niet op -ing en is een individuele sport zonder bal, dus het is 'do gymnastics' (niet 'go gymnastics')."
+      },
+      {
+        id: 15,
+        topic: "Survival Guide • False Friends",
+        question: "What does the English word 'fabric' mean in Dutch?",
+        options: ["een fabriek", "stof / textiel", "een fabricagefout", "een bouwwerk"],
+        correct: 1,
+        explanation: "'Fabric' is een False Friend en betekent 'stof / textiel'. Een fabriek heet in het Engels 'a factory'."
+      },
+      {
+        id: 16,
+        topic: "Unit 3 • Present Perfect",
+        question: "Complete: 'I _____ for my online parcel since 9 o'clock this morning!'",
+        options: [
+          "am waiting",
+          "waited",
+          "have been waiting",
+          "wait"
+        ],
+        correct: 2,
+        explanation: "Met 'since' en de nadruk op de duur van een actie die in het verleden begon en nu nog bezig is, gebruik je de Present Perfect Continuous ('have been waiting')."
+      },
+      {
+        id: 17,
+        topic: "Unit 4 • Passive Voice",
+        question: "Transform into the passive: 'Thousands of tourists visit Bruges every day.'",
+        options: [
+          "Bruges is visited by thousands of tourists every day.",
+          "Bruges was visited by thousands of tourists every day.",
+          "Bruges visits thousands of tourists every day.",
+          "Bruges has visited by thousands of tourists every day."
+        ],
+        correct: 0,
+        explanation: "Present Simple actief ('visit') wordt in de lijdende vorm 'is/are + past participle' -> 'Bruges is visited by...'."
+      },
+      {
+        id: 18,
+        topic: "Unit 2 • Measurements",
+        question: "In the UK and USA, how much is 1 pound (1 lb) approximately in kilograms?",
+        options: ["about 0.1 kg", "about 0.5 kg", "about 1.6 kg", "about 2.5 kg"],
+        correct: 1,
+        explanation: "1 pound (1 lb) komt overeen met ongeveer een halve kilogram (454 gram)."
+      },
+      {
+        id: 19,
+        topic: "Survival Guide • Confusing Words",
+        question: "Choose the right words: 'Could you give me some _____? I don't know what to do.'",
+        options: ["advise", "advice", "advices", "advising"],
+        correct: 1,
+        explanation: "'Advice' (met c) is het zelfstandig naamwoord (ontelbaar: 'some advice'). 'Advise' (met s) is het werkwoord."
+      },
+      {
+        id: 20,
+        topic: "Formal Email • Rules",
+        question: "Which of the following is FORBIDDEN in a formal email on your exam?",
+        options: [
+          "Using short, clear paragraphs",
+          "Writing 'I' with a capital letter",
+          "Using bullet points to list your questions",
+          "Referring to an attachment in the text"
+        ],
+        correct: 2,
+        explanation: "Op het examen mag je GEEN bullet points gebruiken in een formele e-mail; alles moet in volzinnen en alinea's geschreven worden."
+      },
+      {
+        id: 21,
+        topic: "Unit 1 • Guided Tour",
+        question: "What is the correct order of steps in a Guided Tour?",
+        options: [
+          "Welcome -> Sightseeing -> Introduce city -> Goodbye",
+          "Welcome -> Introduce city -> Sightseeing -> Options -> Useful tips -> Goodbye",
+          "Introduce city -> Useful tips -> Welcome -> Sightseeing -> Goodbye",
+          "Welcome -> Options -> Useful tips -> Sightseeing -> Goodbye"
+        ],
+        correct: 1,
+        explanation: "De vaste structuur is: 1. Welcome, 2. Introduce city, 3. Sightseeing, 4. Options (eten/activiteiten), 5. Useful tips, 6. Goodbye."
+      },
+      {
+        id: 22,
+        topic: "Unit 2 • Sports Venues",
+        question: "Where do track cyclists race indoors on steep banked ovals?",
+        options: ["on a golf course", "in a velodrome", "on an ice rink", "on a rugby pitch"],
+        correct: 1,
+        explanation: "Baanwielrennen vindt plaats in een 'velodrome'."
+      },
+      {
+        id: 23,
+        topic: "Survival Guide • Confusing Words",
+        question: "Complete: 'The teacher divided the sweets equally _____ the 24 students.'",
+        options: ["between", "among", "beside", "through"],
+        correct: 1,
+        explanation: "Je gebruikt 'between' tussen 2 personen/zaken, en 'among' bij een groep van 3 of meer."
+      },
+      {
+        id: 24,
+        topic: "Unit 4 • Compound Adjectives",
+        question: "Which phrase is grammatically correct?",
+        options: [
+          "a 66-metres spire",
+          "a 66-metre spire",
+          "a 66 metre's spire",
+          "a 66-metred spire"
+        ],
+        correct: 1,
+        explanation: "Wanneer een maateenheid met koppelteken als adjectief vóór een zelfstandig naamwoord staat, blijft het in het enkelvoud: 'a 66-metre spire'."
+      },
+      {
+        id: 25,
+        topic: "Unit 1 • Showing Sympathy",
+        question: "A tourist tells you their luggage was lost at the airport. What is the best sympathetic response?",
+        options: [
+          "It's a must-see!",
+          "I understand how frustrating that must have been.",
+          "Be aware that the airport is crowded.",
+          "You needn't bring a suitcase."
+        ],
+        correct: 1,
+        explanation: "'I understand how frustrating that must have been' is een gepaste uitdrukking om medeleven (sympathy) te tonen."
+      }
+    ];
+
+    // Deel 2A: 10 Juist/Fout Vragen (id 26 - 35)
+    const tfQuestions = [
+      {
+        id: 26,
+        topic: "Unit 2 • Examenstof",
+        statement: "Les 4 van Unit 2 ('How to explain the rules of a game', p. 69) moet je voor het kerstexamen van buiten kennen.",
+        correct: false,
+        explanation: "FOUT! Les 4 ('How to explain the rules of a game', p. 69) staat expliciet vermeld als NIET te kennen voor het examen."
+      },
+      {
+        id: 27,
+        topic: "Formal Email • Punctuation",
+        statement: "In een Britse formele e-mail zet je een punt achter 'Mr.' en 'Ms.' (bv. 'Dear Mr. Pauwels,').",
+        correct: false,
+        explanation: "FOUT! In Brits Engels schrijf je GEEN punt achter Mr, Mrs of Ms (wel een komma na de volledige aanspreking)."
+      },
+      {
+        id: 28,
+        topic: "Unit 1 • Second Conditional",
+        statement: "In de Second Conditional mag je na 'If' nooit 'would' zetten (bv. 'If I would have time' is fout).",
+        correct: true,
+        explanation: "JUIST! Na 'If' volgt de Past Simple ('If I had time'), en 'would' komt pas in de hoofdzin ('I would visit you')."
+      },
+      {
+        id: 29,
+        topic: "Unit 2 • Modals",
+        statement: "'You mustn't pay for this museum' betekent dat het museum gratis is en je niet hoeft te betalen.",
+        correct: false,
+        explanation: "FOUT! 'Mustn't' betekent dat het verboden is om te betalen. Voor 'het hoeft niet / is niet nodig' gebruik je 'don't have to' of 'needn't'."
+      },
+      {
+        id: 30,
+        topic: "Listening • TED Talk",
+        statement: "Tijdens het examen wordt de TED Talk 'The benefits of a good night sleep' nog één keer afgespeeld.",
+        correct: false,
+        explanation: "FOUT! Je moet deze TED Talk thuis bekijken en voorbereiden; op het examen is er geen herbeluistering."
+      },
+      {
+        id: 31,
+        topic: "Survival Guide • Capitalisation",
+        statement: "In het Engels worden de namen van seizoenen (spring, summer, autumn, winter) altijd met een hoofdletter geschreven.",
+        correct: false,
+        explanation: "FOUT! Dagen en maanden krijgen een hoofdletter, maar seizoenen worden met een kleine letter geschreven."
+      },
+      {
+        id: 32,
+        topic: "Formal Email • Attachments",
+        statement: "Als je een bijlage toevoegt aan een formele e-mail, moet je daar altijd naar verwijzen in de tekst (bv. 'Please find attached...').",
+        correct: true,
+        explanation: "JUIST! Een bijlage meesturen zonder vermelding in de e-mailtekst is een klassieke fout."
+      },
+      {
+        id: 33,
+        topic: "Unit 1 • Reading Strategies",
+        statement: "'Scanning' betekent dat je een tekst zeer snel doorneemt om de algemene hoofdgedachte te begrijpen.",
+        correct: false,
+        explanation: "FOUT! Dat is 'skimming'. 'Scanning' is gericht zoeken naar specifieke informatie (zoals een prijs, datum of openingsuur)."
+      },
+      {
+        id: 34,
+        topic: "Survival Guide • False Friends",
+        statement: "Het Engelse woord 'actual' betekent 'actueel / huidig'.",
+        correct: false,
+        explanation: "FOUT! 'Actual' betekent 'werkelijk / feitelijk'. Het Engelse woord voor 'actueel / huidig' is 'current'."
+      },
+      {
+        id: 35,
+        topic: "Unit 2 • Monolingual Dictionary",
+        statement: "Wanneer je een woord opzoekt in een eentalig woordenboek (monolingual dictionary), controleer je eerst de woordsoort (noun, verb, adjective).",
+        correct: true,
+        explanation: "JUIST! Door eerst de woordsoort te bepalen, kies je meteen de juiste betekenis in de context."
+      }
+    ];
+
+    // Deel 2B: 10 Exacte Invulvragen (id 36 - 45)
+    const fillQuestions = [
+      {
+        id: 36,
+        topic: "Unit 1 • Second Conditional",
+        prompt: "Vul de juiste werkwoordsvorm in: 'If she _____ (know) the way to the station, she would tell us.'",
+        accepted: ["knew"],
+        hint: "Past Simple van 'to know'",
+        explanation: "In de bijzin met 'If' van de Second Conditional gebruik je de Past Simple van 'know' -> 'knew'."
+      },
+      {
+        id: 37,
+        topic: "Unit 2 • Modals (Verbod)",
+        prompt: "Vul één woord in (verbod): 'Players _____ touch the ball with their hands in football.'",
+        accepted: ["mustn't", "cannot", "can't"],
+        hint: "Verboden / mag niet",
+        explanation: "Voor een verbod gebruik je 'mustn't', 'cannot' of 'can't'."
+      },
+      {
+        id: 38,
+        topic: "Irregular Verbs",
+        prompt: "Geef de Past Participle (3e vorm) van het werkwoord 'to catch':",
+        accepted: ["caught"],
+        hint: "catch - ... - ...",
+        explanation: "catch - caught - caught (let op de spelling: -aught)."
+      },
+      {
+        id: 39,
+        topic: "Irregular Verbs",
+        prompt: "Geef de Past Simple (2e vorm) van het werkwoord 'to choose':",
+        accepted: ["chose"],
+        hint: "choose - ... - chosen",
+        explanation: "choose - chose - chosen (met één 'o' in de Past Simple)."
+      },
+      {
+        id: 40,
+        topic: "Unit 2 • Play / Go / Do",
+        prompt: "Vul het juiste werkwoord in (infinitief zonder 'to'): 'I would love to _____ skiing in Austria next winter.'",
+        accepted: ["go"],
+        hint: "Sport op -ing",
+        explanation: "Bij sporten op -ing (skiing) gebruik je 'go'."
+      },
+      {
+        id: 41,
+        topic: "Survival Guide • Confusing Words",
+        prompt: "Vul 'lose' of 'loose' in: 'Be careful not to _____ your passport at the airport!'",
+        accepted: ["lose"],
+        hint: "Verliezen (met één o)",
+        explanation: "'Lose' (met één o) betekent verliezen. 'Loose' betekent loszittend."
+      },
+      {
+        id: 42,
+        topic: "Unit 1 • Superlative",
+        prompt: "Vul de overtreffende trap (superlative) in: 'New York is one of _____ (busy) cities in the world.'",
+        accepted: ["the busiest"],
+        hint: "Vergeet 'the' niet!",
+        explanation: "busy -> the busiest (de -y verandert in -iest)."
+      },
+      {
+        id: 43,
+        topic: "Formal Email • Attachment",
+        prompt: "Vul het ontbrekende woord in: 'Please find _____ my CV and motivation letter.'",
+        accepted: ["attached"],
+        hint: "In bijlage",
+        explanation: "De standaardformule voor een bijlage is 'Please find attached...'."
+      },
+      {
+        id: 44,
+        topic: "Survival Guide • False Friends",
+        prompt: "Vertaal naar het Engels: 'een begrafenisondernemer' (geen entrepreneur!)",
+        accepted: ["undertaker", "an undertaker"],
+        hint: "Begint met u...",
+        explanation: "Een begrafenisondernemer is 'an undertaker' (een 'entrepreneur' is een zakenman/ondernemer)."
+      },
+      {
+        id: 45,
+        topic: "Irregular Verbs",
+        prompt: "Geef de Past Participle (3e vorm) van 'to write':",
+        accepted: ["written"],
+        hint: "write - wrote - ...",
+        explanation: "write - wrote - written (met dubbele t)."
+      }
+    ];
+
+    // Deel 3: 15 Open Examenvragen (id 46 - 60)
+    const openQuestions = [
+      {
+        id: 46,
+        topic: "Unit 1 • Second Conditional",
+        points: 3,
+        prompt: "Herschrijf deze situatie met de Second Conditional om advies te geven: 'Your friend wants to visit London, but he doesn't buy an Oyster card for the underground. Advise him to buy one.' (Begin met: If I...)",
+        modelAnswer: "If I were you, I would buy an Oyster card for the London underground.",
+        rubric: "• 1 pt: 'If I were you,' (correcte vorm met 'were' + komma)\n• 1 pt: 'I would buy' (would + infinitive)\n• 1 pt: Volledige, grammaticaal correcte zin."
+      },
+      {
+        id: 47,
+        topic: "Unit 2 • Modals (Zwembadborden)",
+        points: 3,
+        prompt: "Zet deze 3 zwembadregels om in volledige Engelse zinnen met gepaste modals:\n1) Verboden te duiken in het ondiepe gedeelte.\n2) Verplicht een badmuts te dragen.\n3) Niet nodig om je eigen zwembandjes mee te brengen.",
+        modelAnswer: "1) You mustn't (aren't allowed to) dive into the shallow end.\n2) You have to (must) wear a swimming cap.\n3) You don't have to (needn't) bring your own armbands.",
+        rubric: "• 1 pt: Verbod met mustn't / can't / aren't allowed to\n• 1 pt: Verplichting met have to / must\n• 1 pt: Geen verplichting met don't have to / needn't"
+      },
+      {
+        id: 48,
+        topic: "Formal Email • Foutenanalyse",
+        points: 5,
+        prompt: "Haal minstens 5 fouten tegen de formele e-mailregels uit dit fragment:\n'Hey Ms. Van Dierdonck!\ni wanna ask if we have to study unit 3 for the exam????\nCheers,\nSander'",
+        modelAnswer: "1. 'Hey' is te informeel -> gebruik 'Dear'.\n2. Geen punt achter 'Ms.' in Brits Engels -> 'Ms'.\n3. Uitroepteken achter aanspreking -> moet een komma zijn ('Dear Ms Van Dierdonck,').\n4. 'i' zonder hoofdletter -> moet altijd 'I' zijn.\n5. Chat-afkorting 'wanna' -> moet 'want to' zijn (en geen 4 vraagtekens '????').\n6. 'Cheers,' is te informeel + achternaam en klas ontbreken -> 'Kind regards,\nSander [Achternaam], 5 ADB'.",
+        rubric: "• 1 pt per correct benoemde en verbeterde fout (max. 5 punten)."
+      },
+      {
+        id: 49,
+        topic: "Formal Email • Aanhef, Bijlage & Slot schrijven",
+        points: 4,
+        prompt: "Schrijf een korte, foutloze formele e-mail (ca. 50-70 woorden) aan meneer Pauwels (Mr Pauwels) waarin je zegt dat je je taak als bijlage meestuurt en vraagt of hij de goede ontvangst wil bevestigen. Gebruik je eigen naam en klas.",
+        modelAnswer: "Subject: Submission English assignment\n\nDear Mr Pauwels,\n\nPlease find attached my English assignment for Unit 2. Could you please confirm that you have received the document safely?\n\nThank you in advance.\n\nKind regards,\n[Voornaam Achternaam], 5 ADB",
+        rubric: "• 1 pt: Duidelijke Subject line & correcte aanspreking ('Dear Mr Pauwels,')\n• 1 pt: Verwijzing naar de bijlage ('Please find attached...' / 'I have attached...')\n• 1 pt: Beleefde vraag in volzinnen zonder afkortingen\n• 1 pt: Correct slot ('Kind regards,' + volledige naam en klas)"
+      },
+      {
+        id: 50,
+        topic: "Unit 1 • Guided Tour & Adjectives",
+        points: 4,
+        prompt: "Schrijf een korte rondleidingstip (3 à 4 zinnen) voor een toerist in jouw favoriete Belgische stad (bv. Brugge, Gent of Brussel). Gebruik minstens 2 beschrijvende adjectieven met positieve bijklank, 1 superlatief en 1 uitdrukking om advies te geven.",
+        modelAnswer: "Welcome to Bruges! It is one of the most picturesque and charming cities in Belgium. If I were you, I would start your visit at the Market Square, which is a real must-see. It's also worth taking a peaceful boat tour along the canals.",
+        rubric: "• 1 pt: Minstens 2 positieve adjectieven (bv. picturesque, charming, iconic, peaceful)\n• 1 pt: 1 correct gevormde superlatief (bv. the most picturesque / the oldest)\n• 1 pt: 1 adviesuitdrukking (bv. If I were you / It's a must-see / It's worth...)\n• 1 pt: Vlot en correct Engels"
+      },
+      {
+        id: 51,
+        topic: "Unit 4 • Passive Voice",
+        points: 3,
+        prompt: "Zet deze twee actieve zinnen om in de Passive Voice:\n1) Millions of people watch the World Cup final.\n2) James Naismith invented basketball in 1891.",
+        modelAnswer: "1) The World Cup final is watched by millions of people.\n2) Basketball was invented by James Naismith in 1891.",
+        rubric: "• 1.5 pt: Zin 1 in Present Simple Passive ('is watched by')\n• 1.5 pt: Zin 2 in Past Simple Passive ('was invented by')"
+      },
+      {
+        id: 52,
+        topic: "Unit 1 • Showing Sympathy",
+        points: 2,
+        prompt: "Een toerist klaagt dat zijn vlucht 5 uur vertraging had en dat hij daardoor zijn eerste museumbezoek heeft gemist. Reageer met 2 gepaste Engelse zinnen waarin je medeleven toont (showing sympathy).",
+        modelAnswer: "I understand how frustrating that must have been! That sounds like a real disappointment.",
+        rubric: "• 1 pt per correcte en natuurlijke uitdrukking van medeleven uit Unit 1."
+      },
+      {
+        id: 53,
+        topic: "Unit 2 • Sequence & Imperatives",
+        points: 3,
+        prompt: "Beschrijf een korte opwarmingsoefening in 3 stappen. Gebruik 3 verschillende signaalwoorden van volgorde (linking words of sequence), 3 gebiedende wijzen (imperatives) en 2 bewegingswerkwoorden (verbs of movement).",
+        modelAnswer: "First, stand up straight and stretch your arms above your head. Next, bend your knees slowly into a lunge. Finally, jump five times on the spot.",
+        rubric: "• 1 pt: 3 signaalwoorden van volgorde (bv. First, Next, Finally)\n• 1 pt: 3 correcte imperatives (stam zonder onderwerp)\n• 1 pt: 2 bewegingswerkwoorden (bv. stretch, bend, lunge, jump)"
+      },
+      {
+        id: 54,
+        topic: "Survival Guide • Tenses",
+        points: 3,
+        prompt: "Leg in het Nederlands het verschil uit tussen de Past Simple en de Present Perfect Simple, en geef bij elke tijd één Engels voorbeeldzinnetje.",
+        modelAnswer: "De Past Simple gebruik je voor een actie die volledig is afgewerkt op een specifiek moment in het verleden (bv. 'I visited London last year.'). De Present Perfect Simple gebruik je wanneer er een link is met het heden of wanneer het exacte tijdstip niet belangrijk is (bv. 'I have visited London three times.').",
+        rubric: "• 1.5 pt: Heldere uitleg + voorbeeld Past Simple\n• 1.5 pt: Heldere uitleg + voorbeeld Present Perfect Simple"
+      },
+      {
+        id: 55,
+        topic: "Unit 3 • Complaint Email",
+        points: 3,
+        prompt: "Je hebt online een jas besteld, maar bij aankomst blijkt de rits kapot te zijn. Schrijf de kernalinea (3 à 4 zinnen) van een formele klachtenmail waarin je het probleem uitlegt en een terugbetaling vraagt.",
+        modelAnswer: "I am writing to complain about a jacket I ordered from your website on 5th December (order number #4821). Unfortunately, when the parcel arrived yesterday, I noticed that the zipper was broken. Therefore, I would like to return the item and receive a full refund.",
+        rubric: "• 1 pt: Vermelding van bestelling / datum / ordernummer\n• 1 pt: Duidelijke omschrijving van het defect\n• 1 pt: Beleefd verzoek om een terugbetaling ('a full refund')"
+      },
+      {
+        id: 56,
+        topic: "Survival Guide • False Friends",
+        points: 3,
+        prompt: "Vertaal de volgende zinnen naar correct Engels en let op de False Friends:\n1) Mijn broer werkt in een grote autofabriek.\n2) Dat was een heel brutale opmerking van hem!\n3) Ik moet eerst een advocaat raadplegen.",
+        modelAnswer: "1) My brother works in a large car factory.\n2) That was a very impudent / cheeky remark from him!\n3) I have to consult a solicitor / lawyer first.",
+        rubric: "• 1 pt: 'factory' (niet fabric)\n• 1 pt: 'impudent' of 'cheeky' (niet brutal)\n• 1 pt: 'solicitor' of 'lawyer' (niet advocate)"
+      },
+      {
+        id: 57,
+        topic: "Unit 1 • Skimming vs. Scanning",
+        points: 2,
+        prompt: "Je hebt een reisgids van 40 pagina's over Schotland. Leg uit hoe je 'skimming' toepast en hoe je 'scanning' toepast bij het voorbereiden van je reis.",
+        modelAnswer: "Skimming pas ik toe door snel de inhoudstafel, titels en vetgedrukte woorden te bekijken om te zien welke steden en thema's besproken worden. Scanning pas ik toe wanneer ik heel gericht op zoek ga naar specifieke gegevens, zoals de toegangsprijs en openingsuren van Edinburgh Castle.",
+        rubric: "• 1 pt: Correcte toepassing van skimming (globaal overzicht)\n• 1 pt: Correcte toepassing van scanning (specifieke details zoeken)"
+      },
+      {
+        id: 58,
+        topic: "Unit 2 • Monolingual Dictionary",
+        points: 2,
+        prompt: "Welke 3 stappen volg je om de juiste betekenis van een onbekend Engels woord op te zoeken in een eentalig woordenboek (monolingual dictionary)?",
+        modelAnswer: "1. Bepaal eerst de woordsoort (noun, verb, adjective...) in de zin.\n2. Lees de verschillende definities van die woordsoort en kies de betekenis die past in de context.\n3. Bekijk de voorbeeldzinnen en de fonetische uitspraak.",
+        rubric: "• 2 pt: Logische weergave van woordsoort -> betekenis in context -> voorbeelden/uitspraak."
+      },
+      {
+        id: 59,
+        topic: "Unit 4 • Pitching an Invention",
+        points: 3,
+        prompt: "Je hebt een slimme drinkfles uitgevonden die automatisch bijhoudt hoeveel water je drinkt en oplicht als je moet drinken. Schrijf een korte, overtuigende pitch van 3 zinnen voor investeerders.",
+        modelAnswer: "Did you know that 70% of students don't drink enough water during the school day? Our smart bottle tracks your hydration and glows gently whenever you need to take a sip. Invest in HydroGlow today and make dehydration a thing of the past!",
+        rubric: "• 1 pt: Sterke hook (vraag of opvallend feit)\n• 1 pt: Duidelijke uitleg van het product en het voordeel\n• 1 pt: Call-to-action op het einde"
+      },
+      {
+        id: 60,
+        topic: "Exam Preparation • TED Talk Sleep",
+        points: 3,
+        prompt: "Voor je examen moet je de TED Talk 'The benefits of a good night sleep' voorbereiden. Geef 3 concrete voordelen van een goede nachtrust die in de lezing aan bod komen (in het Engels).",
+        modelAnswer: "1. Sleep improves your memory and helps your brain consolidate new information you studied during the day.\n2. It strengthens your immune system and protects your physical health.\n3. It boosts your concentration, creativity and emotional balance.",
+        rubric: "• 1 pt per correct geformuleerd voordeel van slaap in goed Engels (max. 3 punten)."
+      }
+    ];
+
+    // State voor antwoorden van de gebruiker
+    let userMcAnswers = {};
+    let userTfAnswers = {};
+    let userFillAnswers = {};
+    let isQuizGraded = false;
+
+    function renderQuizQuestions(filter = 'all') {
+      const container = document.getElementById('quiz-questions-container');
+      let html = '';
+
+      // DEEL 1: 25 MEERKEUZEVRAGEN
+      if (filter === 'all' || filter === 'mc') {
+        html += `
+          <div class="bg-brand-900 text-white px-5 py-3.5 rounded-2xl flex items-center justify-between">
+            <div>
+              <h3 class="font-bold text-base">Deel 1: 25 Meerkeuzevragen</h3>
+              <p class="text-xs text-blue-200">Klik op een antwoord om direct feedback te zien, of verbeter de hele toets achteraf.</p>
+            </div>
+            <span class="text-xs font-bold bg-white/15 px-3 py-1 rounded-full">Vragen 1 – 25</span>
+          </div>
+        `;
+
+        mcQuestions.forEach(q => {
+          const selected = userMcAnswers[q.id];
+          const showFeedback = selected !== undefined || isQuizGraded;
+          const isCorrect = selected === q.correct;
+
+          html += `
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm" id="qcard-${q.id}">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-xs font-bold text-brand-700 bg-brand-50 px-2.5 py-1 rounded-lg">Vraag ${q.id} • ${q.topic}</span>
+                ${showFeedback ? (isCorrect
+                  ? '<span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg">✓ Juist (+1)</span>'
+                  : '<span class="text-xs font-bold text-rose-700 bg-rose-50 px-2.5 py-1 rounded-lg">✗ Fout (0)</span>') : ''}
+              </div>
+              <p class="text-sm sm:text-base font-semibold text-slate-900 mb-3.5">${q.question}</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                ${q.options.map((opt, idx) => {
+                  let btnClass = "border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800";
+                  if (showFeedback) {
+                    if (idx === q.correct) {
+                      btnClass = "border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold";
+                    } else if (idx === selected && idx !== q.correct) {
+                      btnClass = "border-rose-500 bg-rose-50 text-rose-950 font-semibold";
+                    } else {
+                      btnClass = "border-slate-200 bg-white text-slate-400";
+                    }
+                  } else if (selected === idx) {
+                    btnClass = "border-brand-600 bg-brand-50 text-brand-900 font-semibold";
+                  }
+
+                  const letter = ['A', 'B', 'C', 'D'][idx];
+                  return `
+                    <button
+                      onclick="selectMcAnswer(${q.id}, ${idx})"
+                      class="text-left p-3 rounded-xl border text-xs sm:text-sm transition flex items-start gap-2.5 cursor-pointer ${btnClass}"
+                    >
+                      <span class="w-6 h-6 rounded-lg bg-white border border-slate-300 flex items-center justify-center text-xs font-bold shrink-0">${letter}</span>
+                      <span class="pt-0.5 whitespace-pre-line">${opt}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+              ${showFeedback ? `
+                <div class="mt-3.5 p-3 rounded-xl text-xs leading-relaxed ${isCorrect ? 'bg-emerald-50/70 text-emerald-900 border border-emerald-200' : 'bg-amber-50 text-amber-950 border border-amber-200'}">
+                  <strong>Uitleg:</strong> ${q.explanation}
+                </div>
+              ` : ''}
+            </div>
+          `;
+        });
+      }
+
+      // DEEL 2: 20 GESLOTEN VRAGEN (10 JUIST/FOUT + 10 INVUL)
+      if (filter === 'all' || filter === 'closed') {
+        html += `
+          <div class="bg-brand-900 text-white px-5 py-3.5 rounded-2xl flex items-center justify-between mt-8">
+            <div>
+              <h3 class="font-bold text-base">Deel 2: 20 Gesloten Vragen (10 Juist/Fout &amp; 10 Invulvragen)</h3>
+              <p class="text-xs text-blue-200">Test je kennis van de examenregels en werkwoordsvormen.</p>
+            </div>
+            <span class="text-xs font-bold bg-white/15 px-3 py-1 rounded-full">Vragen 26 – 45</span>
+          </div>
+        `;
+
+        // 2A: Juist / Fout
+        tfQuestions.forEach(q => {
+          const selected = userTfAnswers[q.id];
+          const showFeedback = selected !== undefined || isQuizGraded;
+          const isCorrect = selected === q.correct;
+
+          html += `
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm" id="qcard-${q.id}">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-xs font-bold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-lg">Vraag ${q.id} (Juist/Fout) • ${q.topic}</span>
+                ${showFeedback ? (isCorrect
+                  ? '<span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg">✓ Juist (+1)</span>'
+                  : '<span class="text-xs font-bold text-rose-700 bg-rose-50 px-2.5 py-1 rounded-lg">✗ Fout (0)</span>') : ''}
+              </div>
+              <p class="text-sm sm:text-base font-semibold text-slate-900 mb-3.5">${q.statement}</p>
+              <div class="flex gap-3">
+                <button
+                  onclick="selectTfAnswer(${q.id}, true)"
+                  class="px-5 py-2.5 rounded-xl border text-xs sm:text-sm font-semibold transition cursor-pointer ${
+                    showFeedback
+                      ? (q.correct === true ? 'border-emerald-500 bg-emerald-50 text-emerald-900' : (selected === true ? 'border-rose-500 bg-rose-50 text-rose-900' : 'border-slate-200 text-slate-400'))
+                      : 'border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800'
+                  }"
+                >
+                  JUIST (True)
+                </button>
+                <button
+                  onclick="selectTfAnswer(${q.id}, false)"
+                  class="px-5 py-2.5 rounded-xl border text-xs sm:text-sm font-semibold transition cursor-pointer ${
+                    showFeedback
+                      ? (q.correct === false ? 'border-emerald-500 bg-emerald-50 text-emerald-900' : (selected === false ? 'border-rose-500 bg-rose-50 text-rose-900' : 'border-slate-200 text-slate-400'))
+                      : 'border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800'
+                  }"
+                >
+                  FOUT (False)
+                </button>
+              </div>
+              ${showFeedback ? `
+                <div class="mt-3.5 p-3 rounded-xl text-xs leading-relaxed ${isCorrect ? 'bg-emerald-50/70 text-emerald-900 border border-emerald-200' : 'bg-amber-50 text-amber-950 border border-amber-200'}">
+                  ${q.explanation}
+                </div>
+              ` : ''}
+            </div>
+          `;
+        });
+
+        // 2B: Exacte Invulvragen
+        fillQuestions.forEach(q => {
+          const entry = userFillAnswers[q.id] || { value: '', checked: false };
+          const showFeedback = entry.checked || isQuizGraded;
+          const cleaned = entry.value.trim().toLowerCase();
+          const isCorrect = q.accepted.some(ans => ans.toLowerCase() === cleaned);
+
+          html += `
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm" id="qcard-${q.id}">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-xs font-bold text-teal-700 bg-teal-50 px-2.5 py-1 rounded-lg">Vraag ${q.id} (Invulvraag) • ${q.topic}</span>
+                ${showFeedback ? (isCorrect
+                  ? '<span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg">✓ Juist (+1)</span>'
+                  : '<span class="text-xs font-bold text-rose-700 bg-rose-50 px-2.5 py-1 rounded-lg">✗ Fout (0)</span>') : ''}
+              </div>
+              <p class="text-sm sm:text-base font-semibold text-slate-900 mb-1">${q.prompt}</p>
+              <p class="text-xs text-slate-500 mb-3">Tip: ${q.hint}</p>
+              <div class="flex flex-col sm:flex-row gap-2.5 max-w-lg">
+                <input
+                  type="text"
+                  id="fill-input-${q.id}"
+                  value="${entry.value.replace(/"/g, '&quot;')}"
+                  oninput="updateFillInput(${q.id}, this.value)"
+                  onkeydown="if(event.key === 'Enter') checkSingleFill(${q.id})"
+                  placeholder="Typ hier je antwoord..."
+                  class="flex-1 px-3.5 py-2.5 rounded-xl border text-sm focus:outline-none focus:ring-2 focus:ring-brand-600 ${
+                    showFeedback
+                      ? (isCorrect ? 'border-emerald-500 bg-emerald-50/40' : 'border-rose-500 bg-rose-50/40')
+                      : 'border-slate-300 bg-slate-50'
+                  }"
+                />
+                <button
+                  onclick="checkSingleFill(${q.id})"
+                  class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold transition cursor-pointer"
+                >
+                  Controleer
+                </button>
+              </div>
+              ${showFeedback ? `
+                <div class="mt-3.5 p-3 rounded-xl text-xs leading-relaxed ${isCorrect ? 'bg-emerald-50/70 text-emerald-900 border border-emerald-200' : 'bg-amber-50 text-amber-950 border border-amber-200'}">
+                  <strong>Juiste antwoord(en):</strong> <span class="font-mono font-bold">${q.accepted.join(' / ')}</span><br />
+                  <strong>Uitleg:</strong> ${q.explanation}
+                </div>
+              ` : ''}
+            </div>
+          `;
+        });
+      }
+
+      // DEEL 3: 15 OPEN VRAGEN
+      if (filter === 'all' || filter === 'open') {
+        html += `
+          <div class="bg-brand-900 text-white px-5 py-3.5 rounded-2xl flex items-center justify-between mt-8">
+            <div>
+              <h3 class="font-bold text-base">Deel 3: 15 Open Examenvragen</h3>
+              <p class="text-xs text-blue-200">Oefen schrijfvaardigheid en transformaties. Vergelijk met het modelantwoord of laat de AI je tekst nakijken!</p>
+            </div>
+            <span class="text-xs font-bold bg-white/15 px-3 py-1 rounded-full">Vragen 46 – 60</span>
+          </div>
+        `;
+
+        openQuestions.forEach(q => {
+          html += `
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm" id="qcard-${q.id}">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-xs font-bold text-purple-700 bg-purple-50 px-2.5 py-1 rounded-lg">Vraag ${q.id} (Open vraag) • ${q.topic}</span>
+                <span class="text-xs font-semibold text-slate-500">Max. ${q.points} punten</span>
+              </div>
+              <p class="text-sm sm:text-base font-semibold text-slate-900 mb-3 whitespace-pre-line">${q.prompt}</p>
+              <textarea
+                id="open-textarea-${q.id}"
+                rows="4"
+                placeholder="Typ hier je volledige Engelse antwoord..."
+                class="w-full p-3.5 bg-slate-50 border border-slate-300 rounded-xl text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-600 mb-3"
+              ></textarea>
+
+              <div class="flex flex-wrap gap-2.5">
+                <button
+                  onclick="toggleModelAnswer(${q.id})"
+                  class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold border border-slate-300 transition cursor-pointer"
+                >
+                  Toon modelantwoord &amp; puntenverdeling
+                </button>
+                <button
+                  onclick="evaluateOpenQuestionWithAI(${q.id})"
+                  id="ai-eval-btn-${q.id}"
+                  class="px-4 py-2 rounded-xl bg-brand-800 hover:bg-brand-900 text-white text-xs font-semibold shadow-sm transition flex items-center gap-1.5 cursor-pointer"
+                >
+                  <span>✨ Laat AI mijn antwoord nakijken</span>
+                </button>
+              </div>
+
+              <!-- Modelantwoord Box -->
+              <div id="model-box-${q.id}" class="${isQuizGraded ? '' : 'hidden'} mt-3.5 p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-2">
+                <div>
+                  <span class="font-bold text-slate-900 uppercase block mb-1">Modelantwoord:</span>
+                  <p class="text-slate-800 whitespace-pre-line font-medium bg-white p-2.5 rounded-lg border border-slate-200">${q.modelAnswer}</p>
+                </div>
+                <div>
+                  <span class="font-bold text-brand-800 uppercase block mb-1">Puntenverdeling (${q.points} pt):</span>
+                  <p class="text-slate-700 whitespace-pre-line">${q.rubric}</p>
+                </div>
+              </div>
+
+              <!-- AI Feedback Box -->
+              <div id="ai-feedback-box-${q.id}" class="hidden mt-3.5 p-4 rounded-xl bg-blue-50 border border-brand-200 text-xs text-slate-800 leading-relaxed"></div>
+            </div>
+          `;
+        });
+      }
+
+      container.innerHTML = html;
+      updateLiveScore();
+    }
+
+    let currentQuizFilter = 'all';
+
+    function filterQuizPart(part) {
+      currentQuizFilter = part;
+      document.querySelectorAll('.qfilter-btn').forEach(btn => {
+        if (btn.dataset.qfilter === part) {
+          btn.classList.remove('bg-slate-100', 'text-slate-700', 'hover:bg-slate-200');
+          btn.classList.add('bg-brand-800', 'text-white');
+        } else {
+          btn.classList.remove('bg-brand-800', 'text-white');
+          btn.classList.add('bg-slate-100', 'text-slate-700', 'hover:bg-slate-200');
+        }
+      });
+      renderQuizQuestions(part);
+    }
+
+    function selectMcAnswer(qId, optionIdx) {
+      userMcAnswers[qId] = optionIdx;
+      renderQuizQuestions(currentQuizFilter);
+    }
+
+    function selectTfAnswer(qId, boolVal) {
+      userTfAnswers[qId] = boolVal;
+      renderQuizQuestions(currentQuizFilter);
+    }
+
+    function updateFillInput(qId, val) {
+      if (!userFillAnswers[qId]) {
+        userFillAnswers[qId] = { value: val, checked: false };
+      } else {
+        userFillAnswers[qId].value = val;
+      }
+    }
+
+    function checkSingleFill(qId) {
+      const inputEl = document.getElementById(`fill-input-${qId}`);
+      userFillAnswers[qId] = {
+        value: inputEl ? inputEl.value : '',
+        checked: true
+      };
+      renderQuizQuestions(currentQuizFilter);
+    }
+
+    function toggleModelAnswer(qId) {
+      const box = document.getElementById(`model-box-${qId}`);
+      if (box) box.classList.toggle('hidden');
+    }
+
+    function updateLiveScore() {
+      let score = 0;
+      mcQuestions.forEach(q => {
+        if (userMcAnswers[q.id] === q.correct) score++;
+      });
+      tfQuestions.forEach(q => {
+        if (userTfAnswers[q.id] === q.correct) score++;
+      });
+      fillQuestions.forEach(q => {
+        const entry = userFillAnswers[q.id];
+        if (entry && (entry.checked || isQuizGraded)) {
+          const cleaned = entry.value.trim().toLowerCase();
+          if (q.accepted.some(ans => ans.toLowerCase() === cleaned)) score++;
+        }
+      });
+      document.getElementById('live-score-display').textContent = `${score} / 45`;
+      return score;
+    }
+
+    function gradeEntireQuiz() {
+      // Sla eerst nog niet-gecontroleerde invulvragen op
+      fillQuestions.forEach(q => {
+        const inputEl = document.getElementById(`fill-input-${q.id}`);
+        const currentVal = inputEl ? inputEl.value : (userFillAnswers[q.id]?.value || '');
+        userFillAnswers[q.id] = { value: currentVal, checked: true };
+      });
+      isQuizGraded = true;
+      renderQuizQuestions(currentQuizFilter);
+      const finalScore = updateLiveScore();
+      const pct = Math.round((finalScore / 45) * 100);
+
+      const banner = document.getElementById('quiz-summary-banner');
+      banner.classList.remove('hidden');
+      banner.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <strong class="text-base">Toets verbeterd! Jouw score op Deel 1 &amp; Deel 2: ${finalScore} / 45 (${pct}%)</strong>
+            <p class="text-xs mt-0.5">Alle modelantwoorden voor Deel 3 (Open Vragen) zijn nu ook zichtbaar gezet zodat je jezelf punten kunt toekennen.</p>
+          </div>
+        </div>
+      `;
+      banner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function resetQuiz() {
+      userMcAnswers = {};
+      userTfAnswers = {};
+      userFillAnswers = {};
+      isQuizGraded = false;
+      document.getElementById('quiz-summary-banner').classList.add('hidden');
+      renderQuizQuestions(currentQuizFilter);
+    }
+
+    // ---------------------------------------------------------
+    // 4. GRATIS AI STUDIECOACH & AI NAKIJKEN (ZONDER API-KEY)
+    // ---------------------------------------------------------
+    const SYSTEM_PROMPT_NL = `Je bent een vriendelijke, deskundige leerkracht Engels voor het 5e jaar secundair onderwijs in Vlaanderen (methode New Strike 5 en English Survival Guide). Antwoord altijd in helder, gestructureerd Nederlands met Engelse voorbeelden. Ken de specifieke examenregels:
+- Formal Email: Brits Engels (Dear Mr Pauwels, / Dear Ms Van Dierdonck, -> komma na aanspreking, GEEN punt achter Mr/Mrs/Ms), geen bullet points, geen chat-afkortingen (wanna, gonna), geen CAPS of dubbele leestekens, 'I' altijd met hoofdletter, bijlage altijd vermelden ('Please find attached...'), slot 'Kind regards,' + volledige naam en klas.
+- Unit 1: Second Conditional (If + past simple, would + inf; If I were you), Travel advice (must-see vs worth a visit), Showing sympathy, Descriptive adjectives, Comparatives & Superlatives, Guided tour stappen.
+- Unit 2: Play/Go/Do, Modals (mustn't = verbod vs don't have to/needn't = geen verplichting), Present simple (teams in UK meervoud), Imperatives, Sequence linking words. (Les 4 p. 69 is NIET te kennen).
+- Survival Guide: Tenses, Date/Time (15th August 2030, seizoenen zonder hoofdletter), False friends (solicitor/advocate, bleak/pale, brutal/impudent, carton/cardboard, camping/campsite, undertaker/entrepreneur, actual/current, factory/fabric), Confusing pairs.
+- Unit 3 & 4: Present Perfect Simple vs Continuous, Passive voice, Compound adjectives (a 66-metre spire).`;
+
+    // Slimme lokale AI-fallback engine zodat alles 100% werkt zelfs offline of bij API-blokkade
+    function generateLocalSmartResponse(userMessage) {
+      const msg = userMessage.toLowerCase();
+
+      // 1. E-mail controle detectie
+      if (msg.includes('dear ') || msg.includes('hey ') || msg.includes('subject:') || msg.includes('controleer') || msg.includes('email') || msg.includes('e-mail') || msg.includes('cheers')) {
+        let feedback = [];
+        if (/\b(hey|hi|yo)\b/i.test(userMessage)) {
+          feedback.push("❌ **Aanspreking:** Vermijd informele groeten zoals *Hey* of *Hi*. Gebruik *Dear Mr/Ms [Achternaam],* of *Dear Sir or Madam,*.");
+        }
+        if (/\b(mr\.|mrs\.|ms\.)/i.test(userMessage)) {
+          feedback.push("❌ **Brits Engels puntgebruik:** Zet **geen punt** achter *Mr*, *Mrs* of *Ms* in Brits Engels.");
+        }
+        if (/\b(wanna|gonna|shoulda|pls|thx|omg|imo)\b/i.test(userMessage)) {
+          feedback.push("❌ **Chat-taal:** Vervang afkortingen zoals *wanna, gonna, pls* door volledige, formele woorden (*want to, going to, please*).");
+        }
+        if (/(^|\s)i(\s|'|$)/.test(userMessage)) {
+          feedback.push("❌ **Hoofdletter 'I':** Het persoonlijk voornaamwoord *I* (ik) schrijf je in het Engels **altijd** met een hoofdletter.");
+        }
+        if (/[!?]{2,}/.test(userMessage)) {
+          feedback.push("❌ **Leestekens:** Gebruik nooit dubbele uitroep- of vraagtekens (*!!!!* of *??*).");
+        }
+        if (/\b(cheers|bye|greets|love)\b/i.test(userMessage)) {
+          feedback.push("❌ **Slotgroet:** *Cheers* of *Bye* is te informeel. Gebruik *Kind regards,* of *Yours sincerely,* gevolgd door je volledige naam en klas.");
+        }
+
+        if (feedback.length > 0) {
+          return `Hier is mijn nakijkverslag op basis van de **examenregels voor een Formal Email (New Strike 5)**:\n\n${feedback.join('\n')}\n\n**Verbeterd modelvoorbeeld:**\n> **Subject:** Question about the English test\n> \n> Dear Ms Van Dierdonck,\n> \n> I am writing to ask when the upcoming English test will take place. Could you please let me know which chapters I need to study?\n> \n> Kind regards,\n> Voornaam Achternaam, 5 ADB`;
+        } else {
+          return `Om je **Formal Email** grondig te controleren, let ik op deze 6 examenpunten uit *New Strike 5*:\n1. **Subject line:** Kort en duidelijk (bv. *Question about assignment*).\n2. **Aanspreking:** *Dear Ms Van Dierdonck,* (komma op het einde, geen punt achter Ms).\n3. **Geen bullet points** en geen chat-taal (*wanna, gonna*) of dubbele leestekens.\n4. **Hoofdletter 'I'** overal correct toegepast.\n5. **Bijlage:** Vermeld altijd *Please find attached...* als je iets meestuurt.\n6. **Slot:** *Kind regards,* gevolgd door je **volledige naam + klas**.\n\nPlak gerust je volledige e-mailtekst hier, dan geef ik specifieke feedback!`;
+        }
+      }
+
+      // 2. Modals (mustn't vs don't have to)
+      if (msg.includes('mustn') || msg.includes("don't have to") || msg.includes('needn') || msg.includes('modal')) {
+        return `### Verschil tussen *mustn't* en *don't have to / needn't*\n\nDit is een klassieke examenvraag in **Unit 2**:\n\n1. **mustn't = VERBOD (het mag NIET)**\n   - Je hebt geen keuze; het is tegen de regels of gevaarlijk.\n   - *Voorbeeld:* "You **mustn't** touch the ball with your hands in football." (Het is verboden).\n\n2. **don't have to / needn't / don't need to = GEEN VERPLICHTING (het hoeft NIET)**\n   - Het is niet verplicht, maar het mag wel als je wilt.\n   - *Voorbeeld:* "You **don't have to** bring your own racket; the club provides them." (Het hoeft niet, maar je mag je eigen racket meenemen).\n\n**Ezelsbruggetje:** *Mustn't* = **M**ag niet | *Needn't* = **N**iet nodig.`;
+      }
+
+      // 3. Second Conditional
+      if (msg.includes('second conditional') || msg.includes('conditional') || msg.includes('if i were')) {
+        return `### De Second Conditional (Unit 1)\n\n**Formule:**\n\`If + subject + Past Simple, subject + would(n't) + infinitive\`\n\n**Wanneer gebruik je dit?**\n1. Voor **hypothetische of onwaarschijnlijke situaties** in het heden of de toekomst:\n   - *"If we **had** more time, we **would visit** the Louvre."*\n2. Om **beleefd advies te geven**:\n   - *"If I **were** you, I **would book** the tickets in advance."*\n\n**Let op:** Zet nooit *would* in het stukje met *If*!`;
+      }
+
+      // 4. Play / Go / Do
+      if (msg.includes('play') || msg.includes('go') || msg.includes('do') || msg.includes('sport')) {
+        return `### To play / To go / To do + Sport (Unit 2)\n\n- **TO PLAY:** Voor competitieve balsporten en spelen met een tegenstander.\n  *Voorbeelden:* play football, play golf, play badminton, play ice hockey.\n- **TO GO:** Voor sporten en buitenactiviteiten die eindigen op **-ing**.\n  *Voorbeelden:* go swimming, go hiking, go skiing, go fishing.\n- **TO DO:** Voor individuele, recreatieve sporten en vechtsporten (geen bal, niet op -ing).\n  *Voorbeelden:* do gymnastics, do judo, do aerobics, do yoga.`;
+      }
+
+      // 5. Irregular Verbs
+      if (msg.includes('irregular') || msg.includes('werkwoord') || msg.includes('oefening')) {
+        return `### Oefening op Irregular Verbs\n\nVul de ontbrekende vormen in (Infinitive – Past Simple – Past Participle):\n1. **to catch** – _______ – _______ *(vangen)*\n2. **to choose** – _______ – _______ *(kiezen)*\n3. **to lie** – _______ – _______ *(liggen)*\n4. **to teach** – _______ – _______ *(lesgeven)*\n5. **to write** – _______ – _______ *(schrijven)*\n\n**Antwoorden om jezelf te controleren:**\n1. catch – **caught** – **caught**\n2. choose – **chose** – **chosen**\n3. lie – **lay** – **lain** (let op: *lay - laid - laid* betekent 'leggen'!)\n4. teach – **taught** – **taught**\n5. write – **wrote** – **written**`;
+      }
+
+      // 6. False Friends
+      if (msg.includes('false friend') || msg.includes('valse vriend') || msg.includes('survival')) {
+        return `### Belangrijkste False Friends (English Survival Guide)\n\n- **actual** = werkelijk / feitelijk ↔ **current** = actueel / huidig\n- **factory** = fabriek ↔ **fabric** = stof / textiel\n- **camping** = het kamperen ↔ **campsite** = het kampeerterrein\n- **solicitor** = advocaat (UK) ↔ **advocate** = pleitbezorger / voorstander\n- **undertaker** = begrafenisondernemer ↔ **entrepreneur** = ondernemer\n- **brutal** = wreed / gewelddadig ↔ **impudent / cheeky** = brutaal\n- **bleak** = troosteloos / somber ↔ **pale** = bleek`;
+      }
+
+      // Algemeen behulpzaam antwoord
+      return `Goede vraag! Hier is een kort overzicht op basis van **New Strike 5 & de English Survival Guide**:\n\n- **Examenfocus (5 ADB-BO):** TED Talk *'The benefits of a good night sleep'* thuis bekijken (geen herbeluistering), Formal Email (100–250 woorden, zonder bullet points), Unit 1 volledig, Unit 2 (zonder les 4 p. 69) en de Irregular Verbs.\n- **Belangrijkste grammatica:** Second Conditional (*If + past simple, would + inf*), Modals (*mustn't* = verbod vs. *don't have to* = geen verplichting), Play/Go/Do, en Passive Voice (*to be + past participle*).\n\nStel gerust een specifieke vraag over een hoofdstuk, een grammaticaregel of plak een Engelse zin die je wilt laten nakijken!`;
+    }
+
+    // Publieke Pollinations AI aanroep met automatische lokale fallback (0 API-keys nodig)
+    async function fetchAiCoachResponse(userPrompt) {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 9000);
+
+      try {
+        const response = await fetch('https://text.pollinations.ai/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          signal: controller.signal,
+          body: JSON.stringify({
+            messages: [
+              { role: 'system', content: SYSTEM_PROMPT_NL },
+              { role: 'user', content: userPrompt }
+            ],
+            model: 'openai',
+            seed: 42
+          })
+        });
+        clearTimeout(timeoutId);
+
+        if (!response.ok) {
+          throw new Error('API response not ok');
+        }
+        const text = await response.text();
+        if (!text || text.trim().length < 10) {
+          throw new Error('Empty response');
+        }
+        return text.trim();
+      } catch (err) {
+        clearTimeout(timeoutId);
+        // Naadloze lokale AI-engine als fallback
+        return generateLocalSmartResponse(userPrompt);
+      }
+    }
+
+    // Eenvoudige veilige opmaak voor AI-antwoorden (vet, cursief, regeleinden)
+    function formatMessageText(raw) {
+      const escaped = raw
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+      return escaped
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+        .replace(/\*(.*?)\*/g, '<em>$1</em>')
+        .replace(/`(.*?)`/g, '<code class="bg-slate-100 px-1.5 py-0.5 rounded text-brand-800 font-mono text-xs">$1</code>')
+        .replace(/\n/g, '<br />');
+    }
+
+    function appendChatMessage(sender, text, isLoading = false) {
+      const container = document.getElementById('ai-chat-messages');
+      const id = 'msg-' + Date.now() + '-' + Math.floor(Math.random() * 1000);
+
+      if (sender === 'user') {
+        container.insertAdjacentHTML('beforeend', `
+          <div class="flex items-start justify-end gap-3 fade-in">
+            <div class="bg-brand-800 text-white rounded-2xl rounded-tr-none p-3.5 text-sm shadow-sm max-w-2xl leading-relaxed">
+              ${formatMessageText(text)}
+            </div>
+          </div>
+        `);
+      } else {
+        container.insertAdjacentHTML('beforeend', `
+          <div id="${id}" class="flex items-start gap-3 fade-in">
+            <div class="w-8 h-8 rounded-lg bg-brand-800 text-white flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">
+              AI
+            </div>
+            <div class="bg-white border border-slate-200 rounded-2xl rounded-tl-none p-4 text-sm text-slate-800 shadow-sm max-w-3xl leading-relaxed">
+              ${isLoading ? '<span class="text-slate-400 animate-pulse">De studiecoach denkt na over je vraag...</span>' : formatMessageText(text)}
+            </div>
+          </div>
+        `);
+      }
+
+      container.scrollTop = container.scrollHeight;
+      return id;
+    }
+
+    async function handleAiSubmit(event) {
+      if (event) event.preventDefault();
+      const input = document.getElementById('ai-user-input');
+      const sendBtn = document.getElementById('ai-send-btn');
+      const text = input.value.trim();
+      if (!text) return;
+
+      input.value = '';
+      sendBtn.disabled = true;
+      sendBtn.classList.add('opacity-60');
+
+      appendChatMessage('user', text);
+      const loadingId = appendChatMessage('ai', '', true);
+
+      const reply = await fetchAiCoachResponse(text);
+      const loadingEl = document.getElementById(loadingId);
+      if (loadingEl) {
+        loadingEl.querySelector('div:last-child').innerHTML = formatMessageText(reply);
+      }
+
+      sendBtn.disabled = false;
+      sendBtn.classList.remove('opacity-60');
+      const container = document.getElementById('ai-chat-messages');
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function sendQuickPrompt(promptText) {
+      const input = document.getElementById('ai-user-input');
+      input.value = promptText;
+      handleAiSubmit();
+    }
+
+    function clearAiChat() {
+      const container = document.getElementById('ai-chat-messages');
+      container.innerHTML = `
+        <div class="flex items-start gap-3">
+          <div class="w-8 h-8 rounded-lg bg-brand-800 text-white flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">
+            AI
+          </div>
+          <div class="bg-white border border-slate-200 rounded-2xl rounded-tl-none p-4 text-sm text-slate-800 shadow-sm max-w-3xl leading-relaxed">
+            <p class="font-semibold text-slate-900 mb-1">Gesprek gewist! Waarmee kan ik je nu helpen?</p>
+            <p>Stel gerust een nieuwe vraag over de leerstof of plak een oefentekst.</p>
+          </div>
+        </div>
+      `;
+    }
+
+    // AI Nakijken bij Open Vragen (Deel 3 van de Oefentoets)
+    async function evaluateOpenQuestionWithAI(qId) {
+      const questionObj = openQuestions.find(q => q.id === qId);
+      const textarea = document.getElementById(`open-textarea-${qId}`);
+      const feedbackBox = document.getElementById(`ai-feedback-box-${qId}`);
+      const btn = document.getElementById(`ai-eval-btn-${qId}`);
+
+      const studentAnswer = textarea ? textarea.value.trim() : '';
+      if (!studentAnswer) {
+        feedbackBox.classList.remove('hidden');
+        feedbackBox.innerHTML = `<span class="text-amber-800 font-semibold">⚠️ Typ eerst je eigen antwoord in het tekstvak hierboven voordat je het laat nakijken door de AI.</span>`;
+        return;
+      }
+
+      btn.disabled = true;
+      btn.classList.add('opacity-60');
+      feedbackBox.classList.remove('hidden');
+      feedbackBox.innerHTML = `<span class="text-brand-800 animate-pulse font-medium">✨ De AI studiecoach kijkt je antwoord na en berekent een richtscore...</span>`;
+
+      const evalPrompt = `Beoordeel het antwoord van een leerling (5e jaar secundair, New Strike 5) op deze examenvraag.
+Vraag: ${questionObj.prompt}
+Modelantwoord: ${questionObj.modelAnswer}
+Puntenverdeling (max ${questionObj.points} punten): ${questionObj.rubric}
+
+Antwoord van de leerling:
+"${studentAnswer}"
+
+Geef in het Nederlands:
+1. Een geschatte score op ${questionObj.points} punten.
+2. Wat er al goed is.
+3. Specifieke verbeterpunten (grammatica, woordenschat of vormregels).`;
+
+      let reply = await fetchAiCoachResponse(evalPrompt);
+
+      // Indien offline/fallback: geef een slimme directe vergelijking met de kernwoorden
+      if (reply.startsWith('Goede vraag! Hier is een kort overzicht')) {
+        reply = `**AI Nakijkfeedback (Richtscore op ${questionObj.points} punten):**\nJe hebt een volledig antwoord ingevuld (${studentAnswer.split(/\s+/).length} woorden). Vergelijk jouw zinnen nu stap voor stap met het modelantwoord hierboven:\n${questionObj.rubric}\n\nLet extra op:\n- Hoofdletters (begin van de zin, namen, maanden en altijd **I**).\n- Correcte werkwoordstijden en eventuele formele e-mailregels (komma na aanspreking/slot, geen afkortingen).`;
+      }
+
+      feedbackBox.innerHTML = `
+        <div class="font-bold text-brand-900 mb-1">✨ AI Beoordeling &amp; Feedback:</div>
+        <div>${formatMessageText(reply)}</div>
+      `;
+
+      btn.disabled = false;
+      btn.classList.remove('opacity-60');
+    }
+
+    // ---------------------------------------------------------
+    // 5. INITIALISATIE BIJ LADEN VAN DE PAGINA
+    // ---------------------------------------------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      renderIrregularVerbs();
+      renderQuizQuestions('all');
+    });
+  </script>
+</body>
+</html>
